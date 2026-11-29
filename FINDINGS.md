@@ -325,6 +325,24 @@ in 2025 as well.) Two things were wrong and one was not:
   passing points (r 0.29/0.26 vs EPA 0.25/0.19 and QBR 0.18/0.22), confirming
   that repeatability beats magnitude, but adds nothing once the model's other
   inputs are present.
+- Throw quality / depth of target as QB inputs (week 12, 2026, prompted by
+  Bo Nix: 30th of 31 in intended air yards, 37.5% completion past 10 air
+  yards; `notebooks/qb_throw_quality_test.py`): walk-forward NGS intended
+  air yards, completed air yards, aggressiveness; play-by-play 10+ air-yard
+  completion rate and CPOE, behind-the-line rate and 10+ rate. Added singly
+  or together to the passing model and to the median's input set, scored on
+  2025 walk-forward (219 QB-weeks), 2024 walk-forward (222) and 2026 live
+  weeks 7–12 (62), top-16 + emerging. Nothing qualifies: intended air yards
+  alone 6.72/6.58/6.36 MAE vs 6.71/6.56/6.36 current; all seven 6.78/6.68/6.41.
+  The inputs correlate 0.6–0.7 with the EPA, CPOE and ANY/A already in the
+  model and 0.00–0.04 with its residuals: they describe the same passers it
+  already grades low. In-sample, deeper intended air yards is worth +0.4
+  passing pts per SD, but it adds no out-of-sample accuracy. Median or
+  trimmed season rushing points in place of the mean (one long run carrying
+  the number): 6.62 vs 6.64 pooled, driven by 2026 live only, tied on 2025,
+  worse on 2024; below the 0.02 bar. Nix's over-projection (17.8 projected
+  vs 13.7 actual over four 2026 weeks) comes from volume and game
+  environment, not depth of target; the usage label is the right flag.
 - Coaching tendencies as a predictor of target/carry distribution: the
   distribution stays with the roster, not the coach. Coaches who moved teams
   showed negative carryover on RB1/WR1 shares. Pass rate and TE usage are the
