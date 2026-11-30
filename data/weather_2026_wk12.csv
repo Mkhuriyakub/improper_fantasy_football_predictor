@@ -1,9 +1,9 @@
 home_team,wind,temp,precip,extreme,source
 BUF,15,37,,0,nflweather.com 2026-11-27 (Thu night final; rain; 15 mph SW; game played BUF 13-10)
 PIT,12,36,,0,nflweather.com 2026-11-27 (Fri 3pm final; overcast; 12 mph NE; game played PIT 27-5)
-CIN,12,50,57,0,nflweather.com 2026-11-28 (Sun 1pm; week page: definite rain 90% 10 mph; game page kickoff: likely rain showers 57% rising to 86% by Q4; 12-13 mph gusts 25-28; sustained below the 25 mph bar and showers not heavy rain)
-CLE,10,48,99,0,nflweather.com 2026-11-28 (Sun night; definite rain 99%; 10 mph NW; game page not retrieved; rain not described as heavy)
-MIA,6,79,5,0,nflweather.com 2026-11-28 (Sun 1pm; mostly cloudy; 6 mph gusts 14; precip 5%)
-JAX,5,62,0,0,nflweather.com 2026-11-28 (Sun 1pm; overcast; 5 mph gusts 12; precip 0%)
-SF,11,65,64,0,nflweather.com 2026-11-28 (Sun 4:25pm; likely rain 64%; 11 mph NW; game page not retrieved)
-TB,4,68,20,0,nflweather.com 2026-11-28 (Mon night; isolated rain showers 20%; 4 mph SE)
+CIN,10,50,,0,nflweather.com 2026-11-29 (Sun 1pm final; rain; 10 mph NW; game played CIN 19-9)
+CLE,9,45,98,0,"nflweather.com 2026-11-29 (Sun night; game page kickoff: definite rain 98%; light rain; 9 mph sustained, gusts 21; 0.5-0.75 in overnight; week page 48F overcast 13 mph; sustained below the 25 mph bar and rain not described as heavy)"
+MIA,8,79,,0,nflweather.com 2026-11-29 (Sun 1pm final; overcast; 8 mph; game played NYJ 23-12)
+JAX,5,67,,0,nflweather.com 2026-11-29 (Sun 4:05pm final; slight chance showers; 5 mph; game played JAX 37-20)
+SF,12,66,,0,nflweather.com 2026-11-29 (Sun 4:25pm final; mostly cloudy; 12 mph NW; game played SF 20-17)
+TB,4,66,,0,nflweather.com 2026-11-29 (Mon night; mostly cloudy; 4 mph SE; no precip % posted)
