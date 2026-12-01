@@ -3,7 +3,7 @@
 What the data has shown so far, in order of confidence. Every claim below was
 tested on free nflverse data, mostly the 2025 season walk-forward (each week
 projected from prior weeks only) with 2023–24 and 2000–25 used where noted.
-Updated through week 11 of the 2026 season.
+Updated through week 12 of the 2026 season.
 
 ## The headline, after week 9: the model has not beaten a season average
 
@@ -370,6 +370,8 @@ in 2025 as well.) Two things were wrong and one was not:
 | 10 | 13 game winners | 9/13 | Vegas 9/13 | Same picks as the market; missed NYG, GB, NO, HOU | EPA-margin + starter check; only GB@NE differed from the closing line |
 | 11 | 144 board players (final, incl. CIN/WAS; 5 DNPs excluded: Bowers, Klubnik, Estime, Lambert-Smith, Gadsden) | 5.38 (mean), 5.06 (median) | — | Season average 5.46, naive 6.23; median beat the season average at QB (5.00 vs 6.07), RB (5.22 vs 5.57), WR (4.95 vs 5.42), lost at TE (5.13 vs 4.71). Coverage 85% (QB 96, RB 82, TE 82, WR 83). Rank: RB 0.64, WR 0.49, QB 0.41, TE 0.10. Bias vs median +0.7 to +1.5 at every utilization label (mean −0.8 elite, ±0.3 otherwise). Flags: soft run D 1/13 p90 hits (Coleman 34.9), 5/13 beat p50; emerging 4/11 beat projection (Coleman +23, E. Johnson +9, Mendoza +11, Hill +12; Nix, Lemon, Skattebo, Allgeier short); sole-sub Johnson 15.0 → 24.3; returning Montgomery 10.2 → 15.4, Evans 8.1 → 22.9, Smith 9.7 → 9.1. No extreme-weather flags. Starter miss: Klubnik projected for NYJ, Geno Smith started (19.4). MNF: Chase 19.6 → 8.1, A. Williams 6.3 → 21.2 (WAS 22–20) |
 | 11 | 13 game winners (final) | 9/13 | Vegas 9/13 | Same picks as the market; missed JAX (NYG won), LAC (NYJ won), PIT (PHI won), CIN (WAS won 22–20 on MNF) |
+| 12 | 140 board players (CAR/TB pending; Higgins, Flournoy DNP excluded) | 6.11 (mean), 5.98 (median) | — | Season average 6.31, naive 6.88; median beat the season average at QB (5.65 vs 7.38), WR (5.23 vs 5.63), TE (4.74 vs 5.03), lost at RB (8.09 vs 7.34) in a huge RB week (Gibbs 48.2, Stevenson 42.0, J. Williams 33.3, Taylor 32.9, Corum 28.5). Coverage 78% (QB 73, RB 76, WR 83, TE 74). Rank: WR 0.55, QB 0.42, TE 0.34, RB 0.30. Bias (median − actual): elite −3.8, high −2.1, low −1.6, mid +0.2, QB +2.0; mean −2.2 elite, +1.7 mid, +2.0 QB. Flags: soft run D 1/12 p90 hits (Taylor 32.9), 5/12 beat p50 (Barkley 0.7 on a stinger, Hall 2.3, Kamara 2.3); emerging 5/8 beat projection (Corum +21, Ward +12, E. Johnson +10, Pollard +3, Mendoza +0.4; Skattebo, McConkey, Moore short). No extreme-weather flags, no returning/sole-sub players. Biggest misses: Stevenson 8.6 → 42.0, D. Smith 12.4 → 43.0, Gibbs 22.5 → 48.2, Chase 17.8 → 2.5, Milton 15.7 → 30.7, J. Johnson (ARI) 12.6 → −1.2 |
+| 12 | 15 game winners (CAR/TB pending) | 11/15 | Vegas 11/15 | Same picks as the market; missed DAL (PHI won 39–38 with Milton starting), DEN (PIT 27–5, Rudolph's first start), SEA (SF 20–17, Mac Jones' first start), CLE (LV won 16–13 in the rain) |
 
 Open question after 4 weeks: the model regresses high-usage stars harder than
 ESPN and has now lost to ESPN three weeks running on tracked players, and in
