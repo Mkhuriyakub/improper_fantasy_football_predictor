@@ -1,10 +1,10 @@
 home_team,wind,temp,precip,extreme,source
-CHI,,,,0,"no forecast posted 2026-11-30 (nflweather.com week-13 page not reachable from this run; rotowire/footballdb/betmgm not yet populated)"
-CLE,,,,0,no forecast posted 2026-11-30
-NYG,,,,0,no forecast posted 2026-11-30
-TB,,,,0,no forecast posted 2026-11-30
-TEN,,,,0,no forecast posted 2026-11-30
-DEN,,,,0,no forecast posted 2026-11-30
-NE,,,,0,no forecast posted 2026-11-30
-PIT,,,,0,no forecast posted 2026-11-30
-SEA,,,,0,no forecast posted 2026-11-30
+CHI,8,51,68,0,"rotogrinders.com week-13 weather page 2026-12-01 (nflweather.com fetch refused this run); Sun 1pm: 51F, E 8 mph, 68% precip; 5-day-out forecast"
+CLE,9,52,61,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 1pm: 52F, ESE 9 mph, 61% precip; 5-day-out forecast"
+NYG,4,50,2,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 1pm: 50F, NE 4 mph, 2% precip"
+TB,6,81,1,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 1pm: 81F, SSE 6 mph, 1% precip"
+TEN,14,66,91,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 1pm: 66F, SSE 14 mph, 91% precip; rain likely but not described as heavy, wind under the 25 mph bar; re-check Fri/Sat"
+DEN,3,34,26,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 4:05pm: 34F, NE 3 mph, 26% precip"
+NE,2,41,2,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 4:25pm: 41F, NE 2 mph, 2% precip"
+PIT,10,49,90,0,"rotogrinders.com week-13 weather page 2026-12-01; Sun 8:20pm: 49F, SE 10 mph, 90% precip; rain likely but not described as heavy, wind under the 25 mph bar; re-check Fri/Sat"
+SEA,1,43,4,0,"rotogrinders.com week-13 weather page 2026-12-01; Mon 8:15pm: 43F, SE 1 mph, 4% precip"
