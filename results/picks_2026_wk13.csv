@@ -1,15 +1,15 @@
 away,home,pick,prob,note
-KC,LA,KC,0.52,"final; KC 17-10 (pick correct)"
+KC,LA,KC,0.52,final; KC 17-10 (pick correct)
 DET,ATL,DET,0.71,"final; DET 20-12 (pick correct; Penix left after one drive with a shoulder injury, Dalton finished; Sewell MCL sprain, Gibbs ankle late)"
 JAX,CHI,JAX,0.51,"final; CHI 27-9 (pick wrong; coin flip on the EPA margin, CHI covered -3 easily in steady rain)"
 CIN,CLE,CIN,0.69,"final; CLE 27-10 (pick wrong; CIN -7 lost outright; Schwesinger broke his leg (season), Ward left after an INT)"
-GB,NO,GB,0.66,"final; GB 33-20 (pick correct; Rattler's first start for NO)"
-SF,NYG,SF,0.72,"final; SF 33-23 (pick correct; Purdy started after flying in late)"
+GB,NO,GB,0.66,final; GB 33-20 (pick correct; Rattler's first start for NO)
+SF,NYG,SF,0.72,final; SF 33-23 (pick correct; Purdy started after flying in late)
 LAC,TB,TB,0.69,"final; TB 20-12 (pick correct; Herbert started out of protocol, LAC 12 points)"
 WAS,TEN,WAS,0.65,"final; TEN 27-20 (pick wrong; Daniels carted off in the 1st quarter (left ankle), tried to return, Mariota finished; WAS -3.5 lost outright)"
 PHI,ARI,PHI,0.63,"final; ARI 39-38 (pick wrong; Slovis vs Milton, PHI -3.5 lost outright in a shootout on a 38.5 total)"
-MIA,DEN,DEN,0.86,"final; DEN 41-10 (pick correct)"
-CAR,MIN,MIN,0.55,"final; MIN 30-17 (pick correct; Cousins)"
+MIA,DEN,DEN,0.86,final; DEN 41-10 (pick correct)
+CAR,MIN,MIN,0.55,final; MIN 30-17 (pick correct; Cousins)
 BUF,NE,BUF,0.76,"final; NE 26-24 (pick wrong; DeVito's 2nd start beat BUF -8.5 outright, NE sweeps BUF)"
-HOU,PIT,HOU,0.60,"HOU -2.5 (from -1.5 Sat), total 36.5; HOU +0.06 (9th) vs PIT +0.04 (11th) season, +0.16 (7th) vs -0.03 (18th) last 4; Rudolph's 3rd start; HOU inactives: Hunter, Boutte, Remigio, Hansen, Fisher, B. Smith, Teller (two OL starters out); Harrison Jr. and Dell active; PIT inactives: Echols, Sawyer, Wetjen, Heidenreich, Otomewo, Allar; Harmon and Elliott on IR; Freiermuth and Pittman active; forecast 58F, 12 mph gusts 29, 94% rain - steady rain, not flagged extreme. prob 0.58 -> 0.60 on the line move"
+HOU,PIT,HOU,0.6,"final; PIT 13-10 (pick wrong; HOU -2.5 lost outright in steady rain on a 36.5 total, 23 combined points; Rudolph's 3rd start)"
 DAL,SEA,SEA,0.66,"Monday; SEA -7 (unchanged), total 51.5; SEA +0.05 (10th) vs DAL +0.02 (14th) season, +0.12 (9th) vs +0.07 (11th) last 4; Darnold starts (Lock IR, elbow); SEA: Price (ACL, season), Lucas, Reed, Bradford OUT, Nelson back at LG, Kupp (hip) no designation; Charbonnet lead back with Wilson/V. Jones behind; DAL: Ferguson (TE), Mingo, Turpin, Bass, Overton OUT, Booker questionable, Lawrence (IR window) questionable; forecast 50F, S 13 mph gusts 18, 25% rain"
