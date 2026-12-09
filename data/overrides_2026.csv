@@ -73,7 +73,10 @@ week,player,team,status,new_qb
 12,Davante Adams,LA,Out,
 0,Daniel Jones,IND,Out,
 12,,IND,,1
-0,RJ Harvey,DEN,Out,
+8,RJ Harvey,DEN,Out,
+9,RJ Harvey,DEN,Out,
+11,RJ Harvey,DEN,Out,
+12,RJ Harvey,DEN,Out,
 0,Tyrone Tracy Jr.,NYG,Out,
 0,Terrance Ferguson,LA,Out,
 12,Tank Bigsby,PHI,Out,
@@ -183,3 +186,5 @@ week,player,team,status,new_qb
 14,Kimani Vidal,LAC,Out,
 14,Tyler Shough,NO,Out,
 14,Brian Robinson,ATL,Out,
+14,Antonio Williams,WAS,Out,
+14,Tank Bigsby,PHI,Out,
