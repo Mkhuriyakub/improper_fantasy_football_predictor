@@ -42,7 +42,7 @@ or 25+ mph sustained) is manual: QB −4, WR/TE −35% of the mean, RBs noted
 actuals) for ~740 players in `data/espn_proj_2026.csv`; `fill` writes the
 `espn` column on a board, `grade` scores our median/mean against ESPN on the
 graded boards. `run_daily.sh` runs pull + fill after the board. Weeks 11–14 re-projected
-with the week-15 model: our median 5.65 vs ESPN 5.66 (see FINDINGS).
+with the week-15 model: our median 5.63 vs ESPN 5.66 (see FINDINGS).
 
 ## Validation suite
 
@@ -181,7 +181,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Opponent (structural):** + 10 × the defense's individual effect on QBs (vs their own averages). This is the Minnesota number.
 - **Rushing (separate ridge):** rush yards/carries/rush pts last 3 and season, spread, implied total, red-zone plays, opponent rush EPA and line yards allowed. Matchup-proof floor; summed with passing.
 - **Not used:** pedigree (no gain), QB × defense interaction (no gain).
-- **Range:** quantile models on total-points inputs (known inconsistency with the split mean), shifted by the defense adjustment.
+- **Range:** quantile models on total-points inputs (known inconsistency with the split mean), shifted by the defense adjustment; the QB median uses L1 alpha 0.03 (others 0.01; week 15).
 - **Diagnostics on the board:** success rate and low-percentage-throw rate next to EPA (repeatability), new-starter flag.
 
 ### Running back (ladder: "usage"; trained on 2024 + 2025)

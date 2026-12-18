@@ -398,6 +398,16 @@ live cases. New factors: 3–4 missed RB 1.0, WR 1.0, TE 0.9, QB 0.65; 5+
 missed RB 0.9, WR 0.8, TE 0.65, QB 0.65. Small samples; revisit with more
 weeks.
 
+**The quarterback median wanted a stronger L1 penalty.** (Week 15, 2026.) The
+median (quantile) models had used alpha 0.01 at every position since they
+were introduced, untuned. Alphas 0–0.1 on 2024 wf, 2025 wf and 2026 live
+(`notebooks/quantile_alpha_experiment.py`): QB 0.03 beats 0.01 in every set
+(6.57 vs 6.58, 6.68 vs 6.74, 6.66 vs 6.78), so it is now 0.03 for QBs; the
+week-15 QB medians moved −1 to −2.6 for the top passers (Richardson 22.0 →
+19.3, Burrow 21.9 → 19.7). Backs preferred no penalty on both walk-forwards
+(−0.05) but not live (+0.05), not a clear margin, so RB stays at 0.01; WR
+and TE were at the optimum.
+
 **ESPN's projections are now a stored benchmark.** (Week 15, 2026.) The API
 behind fantasy.espn.com/football/players/projections
 (`src/espn_bench.py`, PPR default league) returns every player's weekly
@@ -411,12 +421,14 @@ logged boards (players with actuals and an ESPN projection > 0):
 | 9–14, boards as logged | 759 | 5.90 | 6.05 | 5.84 | — |
 | 11–14, boards as logged | 585 | 5.72 | 5.82 | 5.66 | 6.07 |
 | 11–14, re-projected with the week-15 model (two seasons, role volume) | 585 | 5.70 | 5.78 | 5.66 | 6.07 |
-| 11–14, re-projected with the final week-15 model (+ share × total, return factors) | 585 | **5.65** | 5.77 | 5.66 | 6.07 |
+| 11–14, re-projected with the week-15 model (+ share × total, return factors) | 585 | 5.65 | 5.77 | 5.66 | 6.07 |
+| 11–14, re-projected with the final week-15 model (+ QB median alpha 0.03) | 585 | **5.63** | 5.77 | 5.66 | 6.07 |
 
-By position (11–14, final model): QB 6.36 vs ESPN 6.65, TE 4.19 vs 4.24,
-WR 5.88 vs 5.79, RB 5.70 vs 5.61; by week 4.99 / 6.14 / 5.54 / 5.91 vs
-5.13 / 6.13 / 5.60 / 5.74. The median is closer than ESPN on 50% of
-players: dead even on 585 player-weeks. The live set was one of the three
+By position (11–14, final model): QB 6.26 vs ESPN 6.65, TE 4.19 vs 4.24,
+WR 5.88 vs 5.79, RB 5.70 vs 5.61; by week 4.93 / 6.13 / 5.56 / 5.89 vs
+5.13 / 6.13 / 5.60 / 5.74. The median is closer than ESPN on 51% of
+players and 0.02 points better overall on 585 player-weeks, ahead in
+three of the four weeks. The live set was one of the three
 selection criteria for the week-15 changes, so this number carries some
 selection optimism; the 2024 and 2025 walk-forwards are the clean tests,
 and week 15 onward is the real one. The

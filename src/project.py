@@ -183,6 +183,10 @@ QB_TRAIN_EXTRA = load_extra_train(TRAIN - 1)
 # 0.42 -> 0.50 with the median MAE a little lower; QB as before. WR was 0.05 worse on 2025 and 0.04 worse live, so it
 # stays on the single season. See FINDINGS, "Two training seasons".
 TWO_SEASON_POS = {"QB", "RB", "TE"}
+# L1 penalty of the median model (notebooks/quantile_alpha_experiment.py; 2024 wf / 2025 wf / 2026 live, top+emerging):
+# QB 0.03 beats 0.01 in every set (6.57 vs 6.58, 6.68 vs 6.74, 6.66 vs 6.78); RB/WR/TE stay at 0.01 (RB wanted less
+# penalty on the two walk-forwards but not live; WR and TE were at the optimum).
+Q50_ALPHA = {"QB": 0.03}
 # Validated 2024+2025 on top+emerging: c=10 lowers MAE for WR/TE/RB in 5 of 6 season-position cells and removes most of
 # the -1 to -2.5 under-performance of pass catchers against the toughest 15% of defenses. Ridge learns it at half strength.
 DEF_C = {"WR": 10.0, "TE": 10.0, "RB": 10.0, "QB": 10.0}
@@ -345,7 +349,7 @@ for pos, grp in GROUPS.items():
     sc_q = StandardScaler().fit(Xa_q)
     Xa_qs, Xb_qs = sc_q.transform(Xa_q), sc_q.transform(Xb_q)
     q10 = QuantileRegressor(quantile=0.10, alpha=0.01, solver="highs").fit(Xa_s, tr.fp)
-    q50 = QuantileRegressor(quantile=0.50, alpha=0.01, solver="highs").fit(Xa_s, tr.fp)
+    q50 = QuantileRegressor(quantile=0.50, alpha=Q50_ALPHA.get(pos, 0.01), solver="highs").fit(Xa_s, tr.fp)
     q90 = QuantileRegressor(quantile=0.90, alpha=0.01, solver="highs").fit(Xa_qs, tr.fp)
     # structural defense adjustment: the opponent's measured effect on quarterbacks, applied to the whole passing game
     # plus wind (2019-25 outdoor games, net of the Vegas total: -0.095 QB passing pts per mph; pass catchers share
