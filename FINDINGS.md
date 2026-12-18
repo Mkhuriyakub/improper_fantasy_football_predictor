@@ -465,8 +465,10 @@ were introduced, untuned. Alphas 0–0.1 on 2024 wf, 2025 wf and 2026 live
 (6.57 vs 6.58, 6.68 vs 6.74, 6.66 vs 6.78), so it is now 0.03 for QBs; the
 week-15 QB medians moved −1 to −2.6 for the top passers (Richardson 22.0 →
 19.3, Burrow 21.9 → 19.7). Backs preferred no penalty on both walk-forwards
-(−0.05) but not live (+0.05), not a clear margin, so RB stays at 0.01; WR
-and TE were at the optimum.
+(−0.05) but not live (+0.05), not a clear margin at the time; re-tested
+with the full week-15 RB inputs (`notebooks/rb_median_alpha_experiment.py`),
+0.002 beats 0.01 in all three sets (6.10 → 6.08, 6.31 → 6.29, 6.707 → 6.702)
+while 0 is still worse live, so RB is now 0.002. WR and TE stay at 0.01.
 
 **ESPN's projections are now a stored benchmark.** (Week 15, 2026.) The API
 behind fantasy.espn.com/football/players/projections

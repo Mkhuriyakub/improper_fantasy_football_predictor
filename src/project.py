@@ -191,7 +191,8 @@ TWO_SEASON_POS = {"QB", "RB", "TE"}
 # L1 penalty of the median model (notebooks/quantile_alpha_experiment.py; 2024 wf / 2025 wf / 2026 live, top+emerging):
 # QB 0.03 beats 0.01 in every set (6.57 vs 6.58, 6.68 vs 6.74, 6.66 vs 6.78); RB/WR/TE stay at 0.01 (RB wanted less
 # penalty on the two walk-forwards but not live; WR and TE were at the optimum).
-Q50_ALPHA = {"QB": 0.03}
+Q50_ALPHA = {"QB": 0.03, "RB": 0.002}  # RB re-tested with the week-15 inputs: 0.002 beats 0.01 in all three sets
+# (6.10 -> 6.08, 6.31 -> 6.29, 6.707 -> 6.702); 0 is better still on the walk-forwards but worse live.
 # Validated 2024+2025 on top+emerging: c=10 lowers MAE for WR/TE/RB in 5 of 6 season-position cells and removes most of
 # the -1 to -2.5 under-performance of pass catchers against the toughest 15% of defenses. Ridge learns it at half strength.
 DEF_C = {"WR": 10.0, "TE": 10.0, "RB": 10.0, "QB": 10.0}
