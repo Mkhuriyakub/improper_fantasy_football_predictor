@@ -27,6 +27,13 @@ def fill(a, b, cols):
     med = a[cols].median(); return a[cols].fillna(med), b[cols].fillna(med)
 
 BEST = {'RB': 'usage', 'WR': 'usage+env', 'QB': 'usage+env', 'TE': 'usage+env'}
+QB_SPLIT = list(dict.fromkeys(ns['_QB_PASS_BASE'] + ns['COMMON_ENV'] + ns['_QB_PASS_TAIL'] + ns['QB_RUSH']))
+def recon_map(tabs):
+    t = pd.concat(tabs); t = t[(t.played==1) & t.rec_fp.notna()]
+    rec = t[t.position.isin(['WR','TE','RB'])].groupby(['season','week','team']).rec_fp.sum()
+    qb = t[(t.position=='QB') & t.pass_fp.notna()].sort_values('pass_fp').groupby(['season','week','team']).pass_fp.last()
+    j = pd.concat([rec, qb], axis=1).dropna(); j = j[j.pass_fp>0]
+    return np.polyfit(j.pass_fp, j.rec_fp, 1)
 out = []
 for pos, grp in GROUPS.items():
     cols = grp['usage'] if BEST[pos] == 'usage' else grp['usage'] + grp['environment']
@@ -40,10 +47,26 @@ for pos, grp in GROUPS.items():
         Xa, Xb = fill(a, b, cols); sc = StandardScaler().fit(Xa); Xa, Xb = sc.transform(Xa), sc.transform(Xb)
         adj = DEF_C[pos] * b.def_qb_delta.values
         b['mean'] = Ridge(alpha=20).fit(Xa, a.fp).predict(Xb) + adj
-        b['p50'] = QuantileRegressor(quantile=0.5, alpha=Q50A.get(pos, 0.01), solver='highs').fit(Xa, a.fp).predict(Xb) + adj
+        if pos == 'QB':
+            Xa2, Xb2 = fill(a, b, QB_SPLIT); sc2 = StandardScaler().fit(Xa2); Xa2, Xb2 = sc2.transform(Xa2), sc2.transform(Xb2)
+            b['p50'] = QuantileRegressor(quantile=0.5, alpha=Q50A.get(pos, 0.01), solver='highs').fit(Xa2, a.fp).predict(Xb2) + adj
+            Xp_a, Xp_b = fill(a, b, ns['_QB_PASS_BASE'] + ns['COMMON_ENV'] + ns['_QB_PASS_TAIL']); scp = StandardScaler().fit(Xp_a)
+            b['mean_pass'] = Ridge(alpha=ns['QB_PASS_ALPHA']).fit(scp.transform(Xp_a), a.pass_fp).predict(scp.transform(Xp_b))
+        else:
+            b['p50'] = QuantileRegressor(quantile=0.5, alpha=Q50A.get(pos, 0.01), solver='highs').fit(Xa, a.fp).predict(Xb) + adj
         out.append(b)
     print(pos, 'done', flush=True)
 P = pd.concat(out)
+b_slope, a_int = recon_map([tr24, tr23])
+P['rec_frac'] = np.where(P.position=='RB', (P.rec_fp_l3/P.fp_l3.replace(0,np.nan)).clip(0,1).fillna(0.3), np.where(P.position.isin(['WR','TE']), 1.0, 0.0))
+P['recon_f'] = 1.0
+for w, g in P.groupby('week'):
+    R = (g.p50.clip(lower=0)*g.rec_frac).groupby(g.team).sum()
+    qbs = g[(g.position=='QB') & g.get('mean_pass', pd.Series(np.nan, index=g.index)).notna()].sort_values('attempts_l3').groupby('team').mean_pass.last()
+    ratio = ((a_int + b_slope*qbs)/R.replace(0,np.nan)).dropna(); ratio = ratio/ratio.mean()
+    f = (1 + 0.25*(ratio-1)).clip(0.85, 1.15)
+    idx = g.index[g.position=='WR']; P.loc[idx, 'recon_f'] = g.loc[idx, 'team'].map(f).fillna(1.0).values
+P['p50'] = P.p50 * P.recon_f
 e = pd.read_csv(ROOT/'data'/'espn_proj_2025.csv'); e['k'] = e.name.map(norm)
 P['k'] = P.player.map(norm)
 P = P.merge(e[['k','pos','week','espn']].rename(columns={'pos':'position'}), on=['k','position','week'], how='left')

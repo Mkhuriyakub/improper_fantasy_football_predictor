@@ -464,7 +464,7 @@ logged boards (players with actuals and an ESPN projection > 0):
 | 11–14, boards as logged | 585 | 5.72 | 5.82 | 5.66 | 6.07 |
 | 11–14, re-projected with the week-15 model (two seasons, role volume) | 585 | 5.70 | 5.78 | 5.66 | 6.07 |
 | 11–14, re-projected with the week-15 model (+ share × total, return factors) | 585 | 5.65 | 5.77 | 5.66 | 6.07 |
-| 11–14, re-projected with the final week-15 model (+ QB median alpha 0.03, third season for QB/TE) | 585 | 5.65 | 5.75 | 5.66 | 6.07 |
+| 11–14, re-projected with the final week-15 model (third season for QB/TE, QB median on split inputs, WR reconciliation) | 585 | **5.63** | 5.73 | 5.66 | 6.07 |
 
 **Full-season head-to-head, 2025 walk-forward** (`notebooks/espn_head_to_head_2025.py`,
 `results/espn_vs_model_2025_wf.csv`; ESPN's 2025 weekly projections come
@@ -473,16 +473,16 @@ weeks before it (WR on 2025 only), against ESPN's pre-game number, weeks 7–18:
 
 | Population | n | our median | our mean | ESPN | season avg | closer than ESPN | weeks closer |
 |---|---|---|---|---|---|---|---|
-| top-N + emerging (ladder) | 1,184 | **6.05** | 6.12 | 6.22 | 6.44 | 53% | 9 of 12 |
+| top-N + emerging (ladder) | 1,184 | **6.02** | 6.12 | 6.22 | 6.44 | 54% | 11 of 12 |
 | our top 20/30/30/20 by median (a board) | 1,200 | **6.12** | 6.21 | 6.24 | 6.39 | 52% | — |
 | ESPN's top 20/30/30/20 | 1,200 | **6.22** | 6.27 | 6.36 | 6.52 | 52% | — |
 | everyone with an ESPN projection | 2,167 | **5.47** | 5.56 | 5.50 | 5.75 | 52% | — |
 
-By position (ladder): RB **6.22 vs 6.69**, QB **6.33 vs 6.40**, TE **5.20 vs
-5.38**, WR 6.11 vs 6.11. Paired bootstrap on the ladder population: mean
-difference −0.17 points, 95% CI [−0.33, +0.01], P(ours better) = 0.97; on
-the board population −0.10, P = 0.89. (Numbers for the final week-15 model,
-three training seasons for QB/TE.) ESPN keeps a small edge on
+By position (ladder): RB **6.22 vs 6.69**, QB **6.29 vs 6.40**, TE **5.20 vs
+5.38**, WR **6.06 vs 6.11**. Paired bootstrap on the ladder population: mean
+difference −0.20 points, 95% CI [−0.36, −0.03], P(ours better) = 0.99.
+(Numbers for the final week-15 model: three training seasons for QB/TE, QB
+median on split inputs, WR reconciliation.) ESPN keeps a small edge on
 within-week rank order (0.47 vs 0.45 ladder), i.e. we are better at the
 level and they at the ordering, mostly at WR. Caveat: the 2025 walk-forward
 was one of the three sets the week-15 changes had to improve on, so the
@@ -494,24 +494,27 @@ never used in any selection.
 `results/espn_vs_model_2024_wf.csv`; model fit on 2025 + the 2024 weeks before
 each target week, WR on 2024 prior weeks only; `features_2024` rebuilt with
 the current pipeline first, which changed nothing): **ESPN is ahead.** Ladder
-population n=1,187: our median 6.30 vs ESPN 6.15 (season average 6.37),
+population n=1,187: our median 6.25 vs ESPN 6.15 (season average 6.37),
 closer than ESPN on 48% of players, ahead in 5 of 12 weeks, bootstrap
-P(ours better) = 0.02; board population 6.22 vs 6.08 (final model). Every position: QB
-6.56 vs 6.38, RB 6.15 vs 6.05, TE 5.23 vs 5.10, WR 6.64 vs 6.47. Inputs are
+P(ours better) = 0.10 with the final model (6.25 vs 6.15, 95% CI [−0.05,
++0.25]; it was 6.30 and P = 0.02 before the QB-median and WR-reconciliation
+changes). Every position: QB
+6.48 vs 6.38, RB 6.15 vs 6.05, TE 5.21 vs 5.10, WR 6.56 vs 6.47. Inputs are
 comparable across the two seasons (injury statuses, snaps, lines), so this
 is a real result, not a data gap: in 2024 our model beat the season
 average by only 0.07 where in 2025 it beat it by 0.39. Three-season
-summary against ESPN, median MAE: 2024 −0.15 (worse), 2025 +0.17 (better),
-2026 weeks 11–14 +0.02 (even), about 2,950 player-weeks in all — **parity,
-not superiority**. The weekly head-to-head from week 15 on is the test
+summary against ESPN, median MAE, final model: 2024 −0.10 (worse, not
+significant), 2025 +0.20 (better, P = 0.99), 2026 weeks 11–14 +0.03 (P =
+0.59), about 2,950 player-weeks in all — ahead on balance, but not yet
+beyond doubt. The weekly head-to-head from week 15 on is the test
 that matters; the 2024 gap (QB and WR especially) is the next thing to
 understand, and a third training season (2023) is the obvious experiment.
 
-By position (11–14, final model): QB 6.36 vs ESPN 6.65, TE 4.24 vs 4.24,
-WR 5.88 vs 5.79, RB 5.68 vs 5.61; by week 4.96 / 6.13 / 5.56 / 5.94 vs
-5.13 / 6.13 / 5.60 / 5.74. The median is closer than ESPN on 51% of
-players and level overall (5.654 vs 5.655, P(ours better) = 0.50) on 585
-player-weeks. The live set was one of the three
+By position (11–14, final model): QB 6.32 vs ESPN 6.65, TE 4.24 vs 4.24,
+WR 5.83 vs 5.79, RB 5.68 vs 5.61; by week 4.97 / 6.11 / 5.51 / 5.90 vs
+5.13 / 6.13 / 5.60 / 5.74, ahead in three of four. The median is closer
+than ESPN on 51% of players, 0.03 better overall (P(ours better) = 0.59)
+on 585 player-weeks. The live set was one of the three
 selection criteria for the week-15 changes, so this number carries some
 selection optimism; the 2024 and 2025 walk-forwards are the clean tests,
 and week 15 onward is the real one. The
