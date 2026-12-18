@@ -14,8 +14,8 @@ src = (ROOT/'src'/'project.py').read_text(); head = src.split('report = []')[0]
 sys.argv = ['project.py', '2025', '2026', '15']
 ns = {'__file__': str(ROOT/'src'/'project.py')}
 exec(compile(head, 'project_head', 'exec'), ns)
-GROUPS, TOPN, MIN_USAGE, DEF_C, TWO, Q50A = ns['GROUPS'], ns['TOPN'], ns['MIN_USAGE'], ns['DEF_C'], ns['TWO_SEASON_POS'], ns['Q50_ALPHA']
-tr25, tr24 = ns['tr_all'], ns['QB_TRAIN_EXTRA']
+GROUPS, TOPN, MIN_USAGE, DEF_C, TWO, Q50A, THREE = ns['GROUPS'], ns['TOPN'], ns['MIN_USAGE'], ns['DEF_C'], ns['TWO_SEASON_POS'], ns['Q50_ALPHA'], ns['THREE_SEASON_POS']
+tr25, tr24, tr23 = ns['tr_all'], ns['QB_TRAIN_EXTRA'], ns['TRAIN_EXTRA2']
 sys.path.insert(0, str(ROOT/'src'))
 from espn_bench import norm
 
@@ -26,14 +26,15 @@ def prep(df, pos):
 def fill(a, b, cols):
     med = a[cols].median(); return a[cols].fillna(med), b[cols].fillna(med)
 
-BEST = {'RB': 'usage', 'WR': 'usage+env', 'QB': 'usage+env', 'TE': 'usage'}
+BEST = {'RB': 'usage', 'WR': 'usage+env', 'QB': 'usage+env', 'TE': 'usage+env'}
 out = []
 for pos, grp in GROUPS.items():
     cols = grp['usage'] if BEST[pos] == 'usage' else grp['usage'] + grp['environment']
-    p25, p24 = prep(tr25, pos), prep(tr24, pos)
+    p25, p24, p23 = prep(tr25, pos), prep(tr24, pos), prep(tr23, pos)
     for w in range(7, 19):
         a = p25[p25.week < w]
         if pos in TWO: a = pd.concat([p24, a])
+        if pos in THREE: a = pd.concat([p23, a])
         b = p25[p25.week == w].copy()
         if b.empty: continue
         Xa, Xb = fill(a, b, cols); sc = StandardScaler().fit(Xa); Xa, Xb = sc.transform(Xa), sc.transform(Xb)
