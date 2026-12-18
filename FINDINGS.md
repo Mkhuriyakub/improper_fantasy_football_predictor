@@ -326,6 +326,19 @@ average with no net shift (Barkley 12.4 → 8.8, Charbonnet 15.8 → 13.4,
 Irving 12.2 → 14.5, Hubbard 15.4 → 17.1); TE medians rose 0.7 on average
 (McBride 11.2 → 14.4, Kittle 10.2 → 13.1).
 
+**A third training season (2023) for quarterbacks and tight ends.** (Week
+15, 2026.) Built 2023 end to end (raw data, traits, features; one-time step
+in `run_daily.sh`) and tested as an additional training season on 2025 wf,
+2024 wf and 2026 live (`notebooks/three_season_experiment.py`,
+`results/three_season_experiment.csv`). QB: mean MAE 6.65 → 6.63, 6.63 →
+6.48, 6.92 → 6.80, median 6.72 → 6.72, 6.58 → 6.50, 6.78 → 6.70, rank up in
+all three (0.21 → 0.24, 0.31 → 0.34, 0.24 → 0.28). TE: median 5.30 → 5.25,
+5.23 → 5.23, 4.50 → 4.47; with three seasons the ladder picks usage+env for
+TEs (median better than usage by 0.01–0.02 in every set, rank a little
+worse). RB (2025 mean worse, live worse) and WR (2025 worse, 2024 and live
+better) were mixed and stay at two and one seasons. QB training rows 877 →
+1,314, TE 881 → 1,285. In `project.py` as `THREE_SEASON_POS`.
+
 **Vacated and returning volume, as numbers rather than a flag (backs only).**
 (Week 15, 2026.) The under-projection ESPN exploited most was the back
 stepping into a vacated role: Emmett Johnson (11.2 projected, 24.3), Chris

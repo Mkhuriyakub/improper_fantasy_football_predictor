@@ -15,6 +15,12 @@ if not os.path.exists('data/draft_picks.parquet'): nfl.load_draft_picks().to_pan
 PY
 for y in 2025 $S; do python src/expl_traits.py $y; python src/qb_traits.py $y; python src/def_tiers.py $y; python src/def_effect.py $y; python src/pedigree.py $y; python src/qb_efficiency.py $y; done
 [ -f results/qb_efficiency_2024.parquet ] || python src/qb_efficiency.py 2024   # second QB training season (needs pbp 2023-24)
+# third training season (2023; QB and TE): built once, kept in results/
+if [ ! -f results/features_2023.parquet ]; then
+  python src/load_data.py 2022; python src/load_data.py 2023
+  for s in expl_traits qb_traits def_tiers def_effect pedigree qb_efficiency; do python src/$s.py 2023; done
+  python src/features.py 2023
+fi
 [ -f results/features_2025.parquet ] || python src/features.py 2025
 python src/features.py $S $W
 python src/project.py 2025 $S $W

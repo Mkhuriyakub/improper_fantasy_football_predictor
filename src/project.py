@@ -178,6 +178,10 @@ def load_extra_train(season):
 
 
 QB_TRAIN_EXTRA = load_extra_train(TRAIN - 1)
+TRAIN_EXTRA2 = load_extra_train(TRAIN - 2)  # third season (2023), QB and TE only; see THREE_SEASON_POS
+# Tested on 2025 wf, 2024 wf, 2026 live (notebooks/three_season_experiment.py): QB mean 6.65 -> 6.63, 6.63 -> 6.48,
+# 6.92 -> 6.80 and rank up in all three; TE median 5.30 -> 5.25, 5.23 -> 5.23, 4.50 -> 4.47. RB and WR mixed, not used.
+THREE_SEASON_POS = {"QB", "TE"}
 # Positions whose models train on both seasons (2024 + 2025). Tested on the 2025 walk-forward and on 2026 live weeks
 # 9-14 (top+emerging): RB MAE 6.65 -> 6.43 / 7.14 -> 7.00, rank 0.37 -> 0.43 / 0.33 -> 0.38; TE rank 0.29 -> 0.37 /
 # 0.42 -> 0.50 with the median MAE a little lower; QB as before. WR was 0.05 worse on 2025 and 0.04 worse live, so it
@@ -280,6 +284,8 @@ for pos, grp in GROUPS.items():
     tr = prep(tr_all, pos)
     if QB_TRAIN_EXTRA is not None and pos in TWO_SEASON_POS:
         tr = pd.concat([prep(QB_TRAIN_EXTRA, pos), tr], ignore_index=True)
+    if TRAIN_EXTRA2 is not None and pos in THREE_SEASON_POS:
+        tr = pd.concat([prep(TRAIN_EXTRA2, pos), tr], ignore_index=True)
     tr = tr[tr.played == 1]
     all_cols = grp["usage"] + grp["environment"] + grp["matchup"]
     ladder = {"naive": ["fp_l3"], "season": ["fp_season"], "usage": grp["usage"], "usage+env": grp["usage"] + grp["environment"], "full": all_cols}

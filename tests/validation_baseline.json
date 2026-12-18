@@ -48,7 +48,7 @@
   }
  },
  "QB": {
-  "n": 877,
+  "n": 1314,
   "chosen": "usage+env",
   "naive": {
    "MAE": 7.46,
@@ -59,21 +59,21 @@
    "rank": 0.131
   },
   "usage": {
-   "MAE": 6.81,
-   "rank": 0.112
+   "MAE": 6.85,
+   "rank": 0.103
   },
   "usage+env": {
-   "MAE": 6.65,
-   "rank": 0.213
+   "MAE": 6.63,
+   "rank": 0.237
   },
   "full": {
-   "MAE": 6.69,
-   "rank": 0.179
+   "MAE": 6.66,
+   "rank": 0.207
   }
  },
  "TE": {
-  "n": 881,
-  "chosen": "usage",
+  "n": 1285,
+  "chosen": "usage+env",
   "naive": {
    "MAE": 6.74,
    "rank": 0.24
@@ -83,16 +83,16 @@
    "rank": 0.167
   },
   "usage": {
-   "MAE": 5.49,
-   "rank": 0.363
+   "MAE": 5.41,
+   "rank": 0.378
   },
   "usage+env": {
-   "MAE": 5.51,
-   "rank": 0.295
+   "MAE": 5.35,
+   "rank": 0.332
   },
   "full": {
-   "MAE": 5.57,
-   "rank": 0.277
+   "MAE": 5.38,
+   "rank": 0.327
   }
  }
 }

@@ -100,13 +100,13 @@ Per player, using only games before the target week:
 - Opponent: plays faced, three-and-out rate, blitz rate, pass-defense rating
   (absolute scale), explosive-run susceptibility, pressure/sack rate.
 
-## Per-position models (ridge regression, walk-forward selected; RB/TE/QB fit on 2024+2025, WR on 2025)
+## Per-position models (ridge regression, walk-forward selected; QB/TE fit on 2023+2024+2025, RB on 2024+2025, WR on 2025)
 
 | Position | Mean model | Features used | Range (p10/p90) |
 |---|---|---|---|
 | RB | usage + pedigree (+ environment); fit on 2024+2025 | trailing usage, shares, role flags, script sensitivity; draft pick, experience, prior-season efficiency and volume | quantile regression on total pts; p90 adds opponent explosive-run susceptibility |
-| WR / TE | usage + pedigree (+ environment); TE fit on 2024+2025, WR on 2025 | trailing usage, target/air-yard shares, aDOT, role flags, new-starter flag; pedigree as above | quantile regression |
-| QB | passing + rushing, summed (fit on 2024+2025) | passing: trailing passing pts, attempts, QB efficiency (EPA/db, CPOE, success rate, ANY/A, pts per dropback, dropbacks/g), environment, absolute-scale pass-defense rating, pressure/sack/blitz; rushing: trailing rush yards/carries, spread, implied total | quantile regression on total pts (usage incl. efficiency + environment) |
+| WR / TE | usage + pedigree (+ environment); TE fit on 2023+2024+2025 (usage+env), WR on 2025 | trailing usage, target/air-yard shares, aDOT, role flags, new-starter flag; pedigree as above | quantile regression |
+| QB | passing + rushing, summed (fit on 2023+2024+2025) | passing: trailing passing pts, attempts, QB efficiency (EPA/db, CPOE, success rate, ANY/A, pts per dropback, dropbacks/g), environment, absolute-scale pass-defense rating, pressure/sack/blitz; rushing: trailing rush yards/carries, spread, implied total | quantile regression on total pts (usage incl. efficiency + environment) |
 
 **Validation is scored on the players that matter**: the top-N by season
 average at each position (RB 24, WR 36, TE 12, QB 16) plus "emerging" players
@@ -177,7 +177,7 @@ and ceiling, fit separately from the mean). The validation ladder scores each
 feature set on top-N + emerging players against a season-average baseline and
 keeps whichever wins; the current selection is noted per position.
 
-### Quarterback — split model, passing + rushing (ladder: "usage+env"; trained on 2024 + 2025)
+### Quarterback — split model, passing + rushing (ladder: "usage+env"; trained on 2023 + 2024 + 2025)
 - **Passing volume/efficiency:** passing pts last 3 (snap-weighted) and season, attempts, pass yards, pass TDs last 3; his own EPA/dropback (walk-forward).
 - **Passing efficiency (`src/qb_efficiency.py`, added week 12):** season-to-date EPA/dropback, success rate, ANY/A, passing points per dropback, dropbacks/g and their product, prior season at half weight, 100-dropback prior. In the passing mean and in the median's input set, so the headline projection sees how good the passer is, not only how many points he has scored. Passing ridge alpha 60 → 20. The QB models are fit on 2024 + 2025 (877 QB-weeks) rather than 2025 alone.
 - **Offense:** dropbacks/g, pass success rate, red-zone plays/g, plays/g, pass rate over expected, plays/drive, pass EPA.
@@ -208,7 +208,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Range:** quantile models, shifted by the defense adjustment.
 - **Labels/growth:** utilization, emerging flag; for an emerging receiver, the growth model (air-yards share and aDOT jointly, youth, draft capital) and comps.
 
-### Tight end (ladder: "usage"; trained on 2024 + 2025)
+### Tight end (ladder: "usage+env"; trained on 2023 + 2024 + 2025)
 - Same as WR, plus **snap share last game** (the one position where it adds).
 - Opponent TE target share allowed was tested and rejected.
 
