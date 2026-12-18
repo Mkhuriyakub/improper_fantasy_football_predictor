@@ -406,6 +406,48 @@ for pos, grp in GROUPS.items():
 P = pd.concat(projections)
 
 
+def reconcile_receivers(P, train_tables, lam=0.25, clip=(0.85, 1.15)):
+    """QB-receiver reconciliation, receivers only. A team's projected receiving points (WR + TE medians plus the
+    receiving share of RB medians) are compared with what its quarterback's passing projection supports, through a
+    linear map fit on the training seasons (actual team receiving PPR points ~ a + b x the top passer's passing points,
+    about 26 + 1.9x). The ratio is centred across the week's teams (pure redistribution, no level change) and WR
+    projections move a quarter of the way: f = clip(1 + lam (ratio - 1), 0.85, 1.15), applied to p10/p50/p90/mean.
+    Tested on 2025 wf, 2024 wf, 2026 live wk 9-14 (notebooks/reconciliation_experiment.py, centred version): WR median
+    MAE 6.07 -> 6.02, 6.64 -> 6.57, 6.41 -> 6.41, rank 0.36 / 0.23 -> 0.26 / 0.41 -> 0.40. RB and TE were mixed and
+    are left alone. Uncentred (level-changing) versions hurt every position."""
+    t = pd.concat([x for x in train_tables if x is not None])
+    t = t[(t.played == 1) & t.rec_fp.notna()]
+    rec = t[t.position.isin(["WR", "TE", "RB"])].groupby(["season", "week", "team"]).rec_fp.sum()
+    qb = t[(t.position == "QB") & t.pass_fp.notna()].sort_values("pass_fp").groupby(["season", "week", "team"]).pass_fp.last()
+    j = pd.concat([rec, qb], axis=1).dropna()
+    j = j[j.pass_fp > 0]
+    if len(j) < 50 or "mean_pass" not in P:
+        P["recon_f"] = 1.0
+        return P
+    b_slope, a_int = np.polyfit(j.pass_fp, j.rec_fp, 1)
+    rec_frac = np.where(P.position == "RB", (P.rec_fp_l3 / P.fp_l3.replace(0, np.nan)).clip(0, 1).fillna(0.3),
+                        np.where(P.position.isin(["WR", "TE"]), 1.0, 0.0))
+    rec_proj = P.p50.clip(lower=0) * rec_frac
+    R = rec_proj.groupby(P.team).sum()
+    qbs = P[(P.position == "QB") & P.mean_pass.notna()].sort_values("attempts_l3").groupby("team").mean_pass.last()
+    T = a_int + b_slope * qbs
+    ratio = (T / R.replace(0, np.nan)).dropna()
+    if ratio.empty:
+        P["recon_f"] = 1.0
+        return P
+    ratio = ratio / ratio.mean()
+    f = (1 + lam * (ratio - 1)).clip(*clip)
+    P["recon_f"] = P.team.map(f).fillna(1.0)
+    wr = P.position == "WR"
+    for c in ("p10", "p50", "p90", "mean"):
+        P.loc[wr, c] = P.loc[wr, c] * P.loc[wr, "recon_f"]
+    P.loc[~wr, "recon_f"] = 1.0
+    return P
+
+
+P = reconcile_receivers(P, [tr_all, QB_TRAIN_EXTRA, TRAIN_EXTRA2])
+
+
 def shootout_flag(P):
     """Game-level label: both offenses top-third (pass EPA), spread <= 3.5, neither defense top-7 against the pass.
     2023-25: ~40% of such games reached 63+ combined points vs an 11% base rate (small n)."""

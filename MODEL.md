@@ -204,6 +204,7 @@ keeps whichever wins; the current selection is noted per position.
 - **The player:** pedigree as for RBs.
 - **Offense/game (environment):** spread, implied total, total, dome, pace, pass rate over expected, dropbacks/g, pass success.
 - **Opponent (structural):** + 10 × the defense's QB effect, equal for every receiver on the offense.
+- **Reconciliation (week 15):** the team's receiving projection vs what its QB's passing projection supports (≈ 26 + 1.9 × passing pts), ratio centred across teams, WRs moved a quarter of the way, factor clipped to 0.85–1.15.
 - **Not used:** defense-vs-WR points allowed, explosive-pass susceptibility, QB traits, target-depth/location/YAC profiles, shadow corners (not in free data). Validated as adding nothing to the weekly number.
 - **Range:** quantile models, shifted by the defense adjustment.
 - **Labels/growth:** utilization, emerging flag; for an emerging receiver, the growth model (air-yards share and aDOT jointly, youth, draft capital) and comps.

@@ -326,6 +326,25 @@ average with no net shift (Barkley 12.4 → 8.8, Charbonnet 15.8 → 13.4,
 Irving 12.2 → 14.5, Hubbard 15.4 → 17.1); TE medians rose 0.7 on average
 (McBride 11.2 → 14.4, Kittle 10.2 → 13.1).
 
+**Quarterback–receiver reconciliation, for receivers.** (Week 15, 2026; the
+"designed, not built" item in the known gaps.) Each team's projected
+receiving points (WR + TE medians plus the receiving share of RB medians)
+are compared with what its quarterback's passing projection supports,
+through a map fit on the training seasons: actual team receiving PPR points
+≈ 26 + 1.9 × the top passer's passing points. Two versions were tested on
+2025 wf, 2024 wf and 2026 live (`notebooks/reconciliation_experiment.py`,
+`results/reconciliation_experiment*.csv`). Scaling toward the target
+directly is a level change (the factor averaged 1.20, because summed medians
+sit below a target fit on means and on every receiver) and hurt every
+position. Centring the ratio across the week's teams — pure redistribution —
+and moving receivers a quarter of the way (`f = clip(1 + 0.25 (ratio − 1),
+0.85, 1.15)`) helps receivers: WR median MAE 6.64 → 6.57 (2024), 6.07 → 6.02
+(2025), 6.41 → 6.41 (live), rank 0.23 → 0.26 / 0.36 → 0.36 / 0.41 → 0.40.
+RB (2024 worse, live better) and TE (2024 and live worse) were mixed and are
+not touched. In `project.py` as `reconcile_receivers`, applied to WR
+p10/p50/p90/mean; the factor is on the projections as `recon_f` (week 15:
+SF 0.93, NYJ 0.93, LV 0.94 … WAS 1.10, IND 1.11).
+
 **A third training season (2023) for quarterbacks and tight ends.** (Week
 15, 2026.) Built 2023 end to end (raw data, traits, features; one-time step
 in `run_daily.sh`) and tested as an additional training season on 2025 wf,
