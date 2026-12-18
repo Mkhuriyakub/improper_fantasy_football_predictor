@@ -44,7 +44,8 @@ actuals) for ~740 players in `data/espn_proj_2026.csv`; `fill` writes the
 graded boards. `run_daily.sh` runs pull + fill after the board. Weeks 11–14 re-projected
 with the week-15 model: our median 5.63 vs ESPN 5.66; 2025 walk-forward,
 weeks 7–18: 6.06 vs 6.22 on top-N + emerging players, closer in 10 of 12
-weeks (`notebooks/espn_head_to_head_2025.py`; see FINDINGS).
+weeks; 2024 walk-forward: 6.30 vs 6.15, ESPN ahead. Three seasons: parity
+(`notebooks/espn_head_to_head_2025.py`, `_2024.py`; see FINDINGS).
 
 ## Validation suite
 

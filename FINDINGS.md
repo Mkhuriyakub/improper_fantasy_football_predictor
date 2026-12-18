@@ -447,6 +447,23 @@ model is tuned to it in a weak sense (five accept/reject decisions, scored
 on MAE against our own baseline, never against ESPN); ESPN's number was
 never used in any selection.
 
+**2024 walk-forward, same test** (`notebooks/espn_head_to_head_2024.py`,
+`results/espn_vs_model_2024_wf.csv`; model fit on 2025 + the 2024 weeks before
+each target week, WR on 2024 prior weeks only; `features_2024` rebuilt with
+the current pipeline first, which changed nothing): **ESPN is ahead.** Ladder
+population n=1,187: our median 6.30 vs ESPN 6.15 (season average 6.37),
+closer than ESPN on 48% of players, ahead in 3 of 12 weeks, bootstrap
+P(ours better) = 0.02; board population 6.22 vs 6.08. Every position: QB
+6.56 vs 6.38, RB 6.15 vs 6.05, TE 5.23 vs 5.10, WR 6.64 vs 6.47. Inputs are
+comparable across the two seasons (injury statuses, snaps, lines), so this
+is a real result, not a data gap: in 2024 our model beat the season
+average by only 0.07 where in 2025 it beat it by 0.39. Three-season
+summary against ESPN, median MAE: 2024 −0.15 (worse), 2025 +0.17 (better),
+2026 weeks 11–14 +0.02 (even), about 2,950 player-weeks in all — **parity,
+not superiority**. The weekly head-to-head from week 15 on is the test
+that matters; the 2024 gap (QB and WR especially) is the next thing to
+understand, and a third training season (2023) is the obvious experiment.
+
 By position (11–14, final model): QB 6.26 vs ESPN 6.65, TE 4.19 vs 4.24,
 WR 5.88 vs 5.79, RB 5.70 vs 5.61; by week 4.93 / 6.13 / 5.56 / 5.89 vs
 5.13 / 6.13 / 5.60 / 5.74. The median is closer than ESPN on 51% of
