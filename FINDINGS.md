@@ -326,6 +326,24 @@ average with no net shift (Barkley 12.4 → 8.8, Charbonnet 15.8 → 13.4,
 Irving 12.2 → 14.5, Hubbard 15.4 → 17.1); TE medians rose 0.7 on average
 (McBride 11.2 → 14.4, Kittle 10.2 → 13.1).
 
+**The published depth chart is a real input for backs.** (Week 15, 2026.)
+nflverse carries each team's depth chart (weekly rows through 2024,
+timestamped snapshots from 2025); `src/depth_charts.py` takes the last
+snapshot before each week's first kickoff and gives every skill player his
+rank at his position (1 = starter; 4 = not listed), walk-forward, for
+2023–2026 (`results/depth_charts_{season}.parquet`). Tested as an input on
+2025 wf, 2024 wf and 2026 live (`notebooks/depth_chart_experiment.py`,
+`results/depth_chart_experiment.csv`): for backs, rank alone improves the
+median (6.36 → 6.31, 6.15 → 6.10, 6.74 → 6.71), the mean (6.35 → 6.35, 6.14
+→ 6.09, 6.73 → 6.72) and the within-week rank (0.43 → 0.44, 0.35 → 0.37,
+0.46 → 0.47) in every set — the chart knows about role changes before the
+three-game window does. Assigning vacated volume by chart order instead of
+trailing touches was better live and in 2024 but worse in 2025, so the
+rank enters on its own. For receivers it was mixed (2025 and live better,
+2024 worse, the mean worse in 2025) and for tight ends nil; not used there.
+In the RB usage set as `dc_rank`; `run_daily.sh` rebuilds the chart table
+every run.
+
 **Quarterback–receiver reconciliation, for receivers.** (Week 15, 2026; the
 "designed, not built" item in the known gaps.) Each team's projected
 receiving points (WR + TE medians plus the receiving share of RB medians)

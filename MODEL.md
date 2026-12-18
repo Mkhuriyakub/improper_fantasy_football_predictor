@@ -191,7 +191,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Diagnostics on the board:** success rate and low-percentage-throw rate next to EPA (repeatability), new-starter flag.
 
 ### Running back (ladder: "usage"; trained on 2024 + 2025)
-- **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; touch share × implied total and red-zone share × implied total (week 15: better on 2024 wf, 2025 wf, 2026 live); lead-back flag; lead back Out this week; vacated touches of newly-Out backs (1st / 2nd remaining back, window-weighted) and the trailing touches of a returning back (`src/role_volume.py`, week 15: three-for-three on 2024 wf, 2025 wf, 2026 live).
+- **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; published depth-chart rank (`src/depth_charts.py`, week 15); touch share × implied total and red-zone share × implied total (week 15: better on 2024 wf, 2025 wf, 2026 live); lead-back flag; lead back Out this week; vacated touches of newly-Out backs (1st / 2nd remaining back, window-weighted) and the trailing touches of a returning back (`src/role_volume.py`, week 15: three-for-three on 2024 wf, 2025 wf, 2026 live).
 - **Script:** player-specific script sensitivity (share when trailing vs close) × probability of trailing from the spread.
 - **The player:** draft pick, experience, prior-season PPR per opportunity (shrunk, 150-opp prior), prior-season opportunities/g. Separates "thrust into volume" from "earned it".
 - **Opponent (structural):** + 10 × the defense's QB effect (receiving work is part of the passing game).

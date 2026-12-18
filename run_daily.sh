@@ -22,6 +22,8 @@ if [ ! -f results/features_2023.parquet ]; then
   python src/features.py 2023
 fi
 [ -f results/features_2025.parquet ] || python src/features.py 2025
+for y in 2023 2024 2025; do [ -f results/depth_charts_$y.parquet ] || python src/depth_charts.py $y; done
+python src/depth_charts.py $S   # published depth charts, latest snapshot before each kickoff
 python src/features.py $S $W
 python src/project.py 2025 $S $W
 python src/board.py $S $W
