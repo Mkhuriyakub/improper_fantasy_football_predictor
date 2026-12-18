@@ -139,6 +139,7 @@ opponent's blitz rate.
   2026 weeks 7–9 the model is unbiased on stars while the season average
   over-projects them by ~2 points; ESPN's wins on individual stars were not a
   systematic lean.
+- **Returning players** (first game after 3+ missed): projected from the pre-absence window, then × RB 1.0 / WR 1.0 / TE 0.9 / QB 0.65 (3–4 missed) or RB 0.9 / WR 0.8 / TE 0.65 / QB 0.65 (5+). The old 0.80/0.85 factors double-counted the model's own regression (FINDINGS, week 15).
 - **Rerun Saturday** against the final injury report before grading.
 - **Grade every Monday**: fill the `actual` column in that week's log in
   `results/`, compare MAE and rank vs ESPN and vs the naive baseline, and check

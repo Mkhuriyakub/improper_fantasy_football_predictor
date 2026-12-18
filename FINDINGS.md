@@ -361,6 +361,26 @@ Week 15: Javonte Williams 13.5 → 15.6 (Kendre Miller Out, 14.8 touches
 freed), Irving 12.2 → 14.8, Emanuel Wilson 6.5 → 9.4; Emmett Johnson off the
 board with Walker back.
 
+**The returning-player discount was double-counting for backs and receivers.**
+(Week 15, 2026.) The ladder never scores returning players (they are
+excluded from the training and validation rows), so the 2019–25 discount
+(RB 0.80, WR 0.85, TE 0.75, QB 0.65; 0.65 for 5+ games) had never been
+tested *on top of the model*. On 2024 wf, 2025 wf and 2026 live pooled,
+players back from 3–10 missed games with a prior season average ≥ 8
+(`notebooks/return_discount_experiment.py`): after a 3–4 game absence the
+undiscounted model prediction is best for backs (n=7: 5.6 MAE at 1.0 vs 6.6
+at 0.80, bias −1.5 vs −3.9) and receivers (n=27: 7.1 vs 7.5, bias −1.3 vs
+−3.5), about 0.9 for tight ends (n=8), and 0.65 remains right for
+quarterbacks in every set (n=14: 7.1 vs 10.3 undiscounted). After 5+ games:
+RB 0.9 (n=12), WR 0.8 (n=12), TE and QB 0.65. The reason is mechanical: the
+model projects a returning player from his stale pre-absence window and
+regresses it toward the position mean already; multiplying by 0.8 on top
+took another 3–4 points off. Walker (week 13: 12.7 projected, 19.0 scored,
+ESPN 18.4) and Montgomery (week 11: 6.5, scored 15.4, ESPN 13.7) were the
+live cases. New factors: 3–4 missed RB 1.0, WR 1.0, TE 0.9, QB 0.65; 5+
+missed RB 0.9, WR 0.8, TE 0.65, QB 0.65. Small samples; revisit with more
+weeks.
+
 **ESPN's projections are now a stored benchmark.** (Week 15, 2026.) The API
 behind fantasy.espn.com/football/players/projections
 (`src/espn_bench.py`, PPR default league) returns every player's weekly

@@ -235,15 +235,20 @@ def prep(df, pos, returning=False):
     return d
 
 
-# First game back after missing 3+ weeks, 2019-25 (n=218, prior 4-game avg >= 8 PPR): points vs prior average.
-# RB 0.80, WR 0.85, TE 0.75, QB 0.65 for 3-4 missed weeks; 0.65 for 5+ at every position. Opportunities fall similarly.
-RETURN_DISCOUNT = {"RB": 0.80, "WR": 0.85, "TE": 0.75, "QB": 0.65}
+# First game back after missing 3+ weeks, 2019-25 (n=218, prior 4-game avg >= 8 PPR): points vs the prior 4-game
+# average were RB 0.80, WR 0.85, TE 0.75, QB 0.65 for 3-4 missed weeks and 0.65 for 5+. But the ridge prediction from the
+# stale pre-absence window already regresses most of that: applied on top of the model (2024 wf, 2025 wf, 2026 live
+# pooled, prior season avg >= 8; notebooks/return_discount_experiment.py) the full discount under-projected returning
+# backs and receivers by 3-4 points, and the factors below scored best (RB 3-4 missed n=7: 5.6 vs 6.6 MAE at 0.80;
+# WR n=27: 7.1 vs 7.5; 5+ missed RB n=12 0.9, WR n=12 0.8). Quarterbacks keep the full discount (0.65 best in every set).
+RETURN_DISCOUNT = {"RB": 1.0, "WR": 1.0, "TE": 0.9, "QB": 0.65}
+RETURN_DISCOUNT_LONG = {"RB": 0.9, "WR": 0.8, "TE": 0.65, "QB": 0.65}
 
 
 def return_factor(pos, missed):
     if missed < 3:
         return 1.0
-    return RETURN_DISCOUNT[pos] if missed <= 4 else 0.65
+    return RETURN_DISCOUNT[pos] if missed <= 4 else RETURN_DISCOUNT_LONG[pos]
 
 
 def fill(train, test, cols):
