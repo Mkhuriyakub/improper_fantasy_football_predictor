@@ -1,6 +1,6 @@
 # The model, as it stands
 
-Updated through week 11, 2026.
+Updated through week 15, 2026.
 
 ## Pipeline
 
@@ -89,12 +89,12 @@ Per player, using only games before the target week:
 - Opponent: plays faced, three-and-out rate, blitz rate, pass-defense rating
   (absolute scale), explosive-run susceptibility, pressure/sack rate.
 
-## Per-position models (fit on 2025, ridge regression, walk-forward selected)
+## Per-position models (ridge regression, walk-forward selected; RB/TE/QB fit on 2024+2025, WR on 2025)
 
 | Position | Mean model | Features used | Range (p10/p90) |
 |---|---|---|---|
-| RB | usage + pedigree (+ environment) | trailing usage, shares, role flags, script sensitivity; draft pick, experience, prior-season efficiency and volume | quantile regression on total pts; p90 adds opponent explosive-run susceptibility |
-| WR / TE | usage + pedigree (+ environment) | trailing usage, target/air-yard shares, aDOT, role flags, new-starter flag; pedigree as above | quantile regression |
+| RB | usage + pedigree (+ environment); fit on 2024+2025 | trailing usage, shares, role flags, script sensitivity; draft pick, experience, prior-season efficiency and volume | quantile regression on total pts; p90 adds opponent explosive-run susceptibility |
+| WR / TE | usage + pedigree (+ environment); TE fit on 2024+2025, WR on 2025 | trailing usage, target/air-yard shares, aDOT, role flags, new-starter flag; pedigree as above | quantile regression |
 | QB | passing + rushing, summed (fit on 2024+2025) | passing: trailing passing pts, attempts, QB efficiency (EPA/db, CPOE, success rate, ANY/A, pts per dropback, dropbacks/g), environment, absolute-scale pass-defense rating, pressure/sack/blitz; rushing: trailing rush yards/carries, spread, implied total | quantile regression on total pts (usage incl. efficiency + environment) |
 
 **Validation is scored on the players that matter**: the top-N by season
@@ -141,6 +141,8 @@ opponent's blitz rate.
 | Position | n | MAE | Rank corr | vs naive MAE |
 |---|---|---|---|---|
 | RB | 610 | 5.86 | 0.51 | 6.62 |
+
+(Top-N + emerging ladder, week 15 2026: RB 6.43 / 0.43, WR 6.16 / 0.35, TE 5.50 / 0.37, QB 6.67 / 0.22 against season averages of 6.69, 6.35, 5.90, 7.15.)
 | WR | 1,113 | 5.55 | 0.47 | — |
 | TE | ~400 | 5.10 | 0.30 | — |
 | QB | 370 | 6.9 | 0.25 | 6.9 |
@@ -173,7 +175,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Range:** quantile models on total-points inputs (known inconsistency with the split mean), shifted by the defense adjustment.
 - **Diagnostics on the board:** success rate and low-percentage-throw rate next to EPA (repeatability), new-starter flag.
 
-### Running back (ladder: "usage")
+### Running back (ladder: "usage"; trained on 2024 + 2025)
 - **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; lead-back flag; lead back Out this week (teammate absence, the largest predictable volume event).
 - **Script:** player-specific script sensitivity (share when trailing vs close) × probability of trailing from the spread.
 - **The player:** draft pick, experience, prior-season PPR per opportunity (shrunk, 150-opp prior), prior-season opportunities/g. Separates "thrust into volume" from "earned it".
@@ -192,7 +194,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Range:** quantile models, shifted by the defense adjustment.
 - **Labels/growth:** utilization, emerging flag; for an emerging receiver, the growth model (air-yards share and aDOT jointly, youth, draft capital) and comps.
 
-### Tight end (ladder: "usage")
+### Tight end (ladder: "usage"; trained on 2024 + 2025)
 - Same as WR, plus **snap share last game** (the one position where it adds).
 - Opponent TE target share allowed was tested and rejected.
 

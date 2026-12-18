@@ -162,6 +162,11 @@ def load_extra_train(season):
 
 
 QB_TRAIN_EXTRA = load_extra_train(TRAIN - 1)
+# Positions whose models train on both seasons (2024 + 2025). Tested on the 2025 walk-forward and on 2026 live weeks
+# 9-14 (top+emerging): RB MAE 6.65 -> 6.43 / 7.14 -> 7.00, rank 0.37 -> 0.43 / 0.33 -> 0.38; TE rank 0.29 -> 0.37 /
+# 0.42 -> 0.50 with the median MAE a little lower; QB as before. WR was 0.05 worse on 2025 and 0.04 worse live, so it
+# stays on the single season. See FINDINGS, "Two training seasons".
+TWO_SEASON_POS = {"QB", "RB", "TE"}
 # Validated 2024+2025 on top+emerging: c=10 lowers MAE for WR/TE/RB in 5 of 6 season-position cells and removes most of
 # the -1 to -2.5 under-performance of pass catchers against the toughest 15% of defenses. Ridge learns it at half strength.
 DEF_C = {"WR": 10.0, "TE": 10.0, "RB": 10.0, "QB": 10.0}
@@ -244,7 +249,7 @@ report = []
 projections = []
 for pos, grp in GROUPS.items():
     tr = prep(tr_all, pos)
-    if pos == "QB" and QB_TRAIN_EXTRA is not None:
+    if QB_TRAIN_EXTRA is not None and pos in TWO_SEASON_POS:
         tr = pd.concat([prep(QB_TRAIN_EXTRA, pos), tr], ignore_index=True)
     tr = tr[tr.played == 1]
     all_cols = grp["usage"] + grp["environment"] + grp["matchup"]

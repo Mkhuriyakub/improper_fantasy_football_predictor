@@ -294,6 +294,38 @@ in 2025 as well.) Two things were wrong and one was not:
   EPA/dropback is +10, −14 and +20 points per unit in the three seasons, none
   significant. A boost sized on 2026 would have cost accuracy in 2025.
 
+**Two training seasons for backs and tight ends, not one.** (Week 15, 2026.)
+The RB/WR/TE models were fit on 2025 alone while the QB models already used
+2024 + 2025. Tested with the same walk-forward ladder on two held-out sets,
+top-N + emerging players, ridge mean and quantile median (training pool ×
+feature set × position, `notebooks/training_pool_experiment.py`):
+
+| | 2025 walk-forward, wk 7–18 | 2026 live, wk 9–14 |
+|---|---|---|
+| RB, 2025 only | 6.65 MAE / 0.37 rank (median 6.60) | 7.14 / 0.33 (median 7.13) |
+| RB, 2024 + 2025 | **6.43 / 0.43** (median 6.42) | **7.00 / 0.38** (median 7.01) |
+| TE, 2025 only | 5.49 / 0.29 (median 5.39) | 4.76 / 0.42 (median 4.51) |
+| TE, 2024 + 2025 | 5.50 / **0.37** (median 5.30) | 4.71 / **0.50** (median 4.49) |
+| WR, 2025 only | 6.16 / 0.35 (median 6.07) | 6.39 / 0.38 (median 6.41) |
+| WR, 2024 + 2025 | 6.21 / 0.37 (median 6.04) | 6.43 / 0.38 (median 6.42) |
+
+Both tests agree: the second season is a clear gain for backs (−0.2 MAE,
++0.05 rank) and a rank gain for tight ends, and a small loss for receivers,
+so RB, TE and QB now train on 2024 + 2025 and WR stays on 2025
+(`TWO_SEASON_POS` in `project.py`). Adding the 2026 weeks already played
+to the pool (walk-forward) was neutral for RB/WR/TE (within ±0.05 either
+way) and helped only QB (6.96 → 6.77 live), where it is not yet used because
+the within-season sample is small and the gain rests on 107 QB-weeks. A
+post-hoc calibration layer was tested the same way and rejected: additive
+shifts by position or usage label and a multiplicative scale, each fit on
+the prior live weeks, all scored worse out of sample than the raw median
+(5.71 → 5.74–5.93 pooled over weeks 11–14). The median's under-projection
+of actual averages (−0.9 to −3.3 by usage label) is ordinary right-skew; it
+is already the MAE-optimal point. Week 15 effect: RB medians moved ±1.0 on
+average with no net shift (Barkley 12.4 → 8.8, Charbonnet 15.8 → 13.4,
+Irving 12.2 → 14.5, Hubbard 15.4 → 17.1); TE medians rose 0.7 on average
+(McBride 11.2 → 14.4, Kittle 10.2 → 13.1).
+
 ## Tested and rejected: these don't improve weekly projections
 
 - Team-level line metrics (adjusted line yards, stuff rate, sack rate,

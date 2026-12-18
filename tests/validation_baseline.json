@@ -1,6 +1,6 @@
 {
  "RB": {
-  "n": 748,
+  "n": 1498,
   "chosen": "usage",
   "naive": {
    "MAE": 7.96,
@@ -11,16 +11,16 @@
    "rank": 0.391
   },
   "usage": {
-   "MAE": 6.65,
-   "rank": 0.373
+   "MAE": 6.43,
+   "rank": 0.434
   },
   "usage+env": {
-   "MAE": 6.67,
-   "rank": 0.368
+   "MAE": 6.45,
+   "rank": 0.449
   },
   "full": {
-   "MAE": 6.71,
-   "rank": 0.359
+   "MAE": 6.46,
+   "rank": 0.448
   }
  },
  "WR": {
@@ -36,15 +36,15 @@
   },
   "usage": {
    "MAE": 6.2,
-   "rank": 0.358
+   "rank": 0.357
   },
   "usage+env": {
    "MAE": 6.16,
-   "rank": 0.356
+   "rank": 0.353
   },
   "full": {
    "MAE": 6.25,
-   "rank": 0.347
+   "rank": 0.345
   }
  },
  "QB": {
@@ -59,20 +59,20 @@
    "rank": 0.131
   },
   "usage": {
-   "MAE": 6.79,
-   "rank": 0.122
+   "MAE": 6.81,
+   "rank": 0.112
   },
   "usage+env": {
-   "MAE": 6.66,
+   "MAE": 6.67,
    "rank": 0.224
   },
   "full": {
-   "MAE": 6.69,
-   "rank": 0.187
+   "MAE": 6.71,
+   "rank": 0.183
   }
  },
  "TE": {
-  "n": 453,
+  "n": 881,
   "chosen": "usage",
   "naive": {
    "MAE": 6.74,
@@ -84,15 +84,15 @@
   },
   "usage": {
    "MAE": 5.5,
-   "rank": 0.292
+   "rank": 0.366
   },
   "usage+env": {
    "MAE": 5.52,
-   "rank": 0.27
+   "rank": 0.302
   },
   "full": {
-   "MAE": 5.61,
-   "rank": 0.245
+   "MAE": 5.59,
+   "rank": 0.274
   }
  }
 }
