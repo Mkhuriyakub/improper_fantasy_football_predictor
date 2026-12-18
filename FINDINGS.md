@@ -613,6 +613,18 @@ on the board each evening, so the Monday grading compares directly.
   not level, which points at information we do not have (depth-chart and
   injury-driven target redistribution, matchup) rather than calibration.
 
+- Size of the structural defense adjustment and current-season row weighting
+  (week 15 2026; `notebooks/defc_weight_experiment.py`): DEF_C of 5 or 15
+  instead of 10 changes every position's median by at most 0.03 with mixed
+  signs across the three sets, so 10 stays; weighting the test season's own
+  prior weeks 2× or 3× in training is flat to worse (RB 2025 6.36 → 6.36/6.39,
+  WR 2025 mean 6.16 → 6.24/6.28, QB mixed). Rejected.
+- QB–receiver reconciliation for RB and TE, and the uncentred version for all
+  positions (week 15 2026; `notebooks/reconciliation_experiment.py`): the
+  uncentred scaling is a level change (factor ≈ 1.20) and hurts everywhere;
+  centred, it helps WR (adopted) but is mixed for RB (2024 worse, live
+  better) and worse for TE in two of three sets.
+
 ## Live results, 2026
 
 | Week | Set | Our MAE | ESPN MAE | Notes |
