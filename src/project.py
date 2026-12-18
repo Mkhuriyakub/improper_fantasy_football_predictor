@@ -20,8 +20,11 @@ warnings.filterwarnings("ignore")
 TRAIN, SEASON, WEEK = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 NAMES = sys.argv[4:]
 ROOT = Path(__file__).resolve().parents[1]
-tr_all = pd.read_parquet(ROOT / "results" / f"features_{TRAIN}.parquet")
-te_all = pd.read_parquet(ROOT / "results" / f"features_{SEASON}_wk{WEEK}.parquet")
+sys.path.insert(0, str(ROOT / "src"))
+from role_volume import add_role_volume  # noqa: E402  vacated / returning teammate volume (derived after overrides)
+
+tr_all = add_role_volume(pd.read_parquet(ROOT / "results" / f"features_{TRAIN}.parquet"))
+te_all = add_role_volume(pd.read_parquet(ROOT / "results" / f"features_{SEASON}_wk{WEEK}.parquet"))
 
 
 def add_expl(df, season):
@@ -155,7 +158,7 @@ def load_extra_train(season):
     if not f.exists() or not all(p.exists() for p in need):
         print(f"  (no {season} training files; QB models fit on {TRAIN} only)")
         return None
-    d = pd.read_parquet(f)
+    d = add_role_volume(pd.read_parquet(f))
     for fn in (add_expl, add_qb, add_qb_components, add_def_tiers, add_pedigree, add_def_effect, add_cpoe, add_efficiency):
         d = fn(d, season)
     return d
@@ -199,7 +202,10 @@ COMMON_ENV = ["spread", "implied_total", "total_line", "dome", "off_plays_pg", "
 GROUPS = {
     "RB": {
         "usage": ["fp_l3", "fp_season", "touches_l3", "carries_l3", "targets_l3", "touch_share_l3", "gl_share", "rz_share",
-                  "is_lead_back", "lead_back_out", "script_sens", "script_risk"] + PEDIGREE,
+                  "is_lead_back", "lead_back_out", "script_sens", "script_risk",
+                  # vacated touches of newly-Out backs (to the 1st / 2nd remaining back) and the trailing touches of a
+                  # returning back (src/role_volume.py). RB only: better in 2024 wf, 2025 wf and 2026 live; WR/TE mixed.
+                  "vac_touch_1", "vac_touch_2", "ret_touch"] + PEDIGREE,
         "environment": COMMON_ENV + ["off_neutral_run_rate", "opp_off_run_rate", "opp_def_blitz_rate", "blitz_x_targets"],
         "matchup": ["def_expl_sus"],
     },

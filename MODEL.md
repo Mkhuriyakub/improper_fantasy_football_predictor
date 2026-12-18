@@ -36,6 +36,14 @@ Doubtful is treated as Out automatically. The extreme-weather flag (heavy rain
 or 25+ mph sustained) is manual: QB −4, WR/TE −35% of the mean, RBs noted
 "run-heavy script"; the size is an assumption pending precipitation history.
 
+## Benchmark
+
+`python src/espn_bench.py pull 2026` stores ESPN's weekly PPR projections (and
+actuals) for ~740 players in `data/espn_proj_2026.csv`; `fill` writes the
+`espn` column on a board, `grade` scores our median/mean against ESPN on the
+graded boards. `run_daily.sh` runs pull + fill after the board. Weeks 11–14:
+our median 5.70 vs ESPN 5.66 (see FINDINGS).
+
 ## Validation suite
 
 `./run_checks.sh` (pytest, `tests/`) runs against the latest built week at the
@@ -81,7 +89,7 @@ Per player, using only games before the target week:
   share and depth of target (receivers); attempts and yards (QBs).
 - Season-to-date points, red-zone and goal-line share, script sensitivity
   (share when trailing vs close).
-- Role flags: lead back / lead receiver; lead back or receiver Out this week;
+- Role flags: lead back / lead receiver; lead back or receiver Out this week; for backs, the trailing touches freed by newly-Out backs (to the first/second remaining back, weighted by how much of the 3-game window they still occupy) and the trailing touches of a returning back (`src/role_volume.py`);
   quarterback changed vs 3 weeks ago.
 - Vegas spread, total, implied team total; dome.
 - Team tendencies: plays/g, neutral pass rate, pass rate over expected,
@@ -176,7 +184,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Diagnostics on the board:** success rate and low-percentage-throw rate next to EPA (repeatability), new-starter flag.
 
 ### Running back (ladder: "usage"; trained on 2024 + 2025)
-- **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; lead-back flag; lead back Out this week (teammate absence, the largest predictable volume event).
+- **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; lead-back flag; lead back Out this week; vacated touches of newly-Out backs (1st / 2nd remaining back, window-weighted) and the trailing touches of a returning back (`src/role_volume.py`, week 15: three-for-three on 2024 wf, 2025 wf, 2026 live).
 - **Script:** player-specific script sensitivity (share when trailing vs close) × probability of trailing from the spread.
 - **The player:** draft pick, experience, prior-season PPR per opportunity (shrunk, 150-opp prior), prior-season opportunities/g. Separates "thrust into volume" from "earned it".
 - **Opponent (structural):** + 10 × the defense's QB effect (receiving work is part of the passing game).
@@ -218,7 +226,7 @@ plain season average, so the validation ladder and the architecture change.
 
 1. ~~Season-average baseline in the ladder~~ — done; validation now scored on
    top + emerging players (see FINDINGS, "Measured on the players that matter").
-2. Returning-teammate flag (Hall/Allen); test on 2024+2025 top+emerging.
+2. ~~Returning-teammate flag (Hall/Allen)~~ — done for backs as `ret_touch` (week 15); receivers' version was mixed and is not used.
 3. ~~Extend comps to WR/TE~~ — done (`--wr`). Add the "returning starter"
    case; surface the growth forecast on the weekly board for emerging players.
 3. Keep the quantile models for ranges; move QB quantiles onto split inputs.

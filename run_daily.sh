@@ -19,5 +19,7 @@ for y in 2025 $S; do python src/expl_traits.py $y; python src/qb_traits.py $y; p
 python src/features.py $S $W
 python src/project.py 2025 $S $W
 python src/board.py $S $W
+# ESPN's projections as a benchmark column on the board (needs lm-api-reads.fantasy.espn.com allowed; skipped otherwise)
+(python src/espn_bench.py pull $S >/dev/null 2>&1 && python src/espn_bench.py fill $S $W) || echo "ESPN benchmark skipped (host not reachable)"
 python src/export_ui.py $S $W
 ./run_checks.sh

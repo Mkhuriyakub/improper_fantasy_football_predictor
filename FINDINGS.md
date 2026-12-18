@@ -326,6 +326,70 @@ average with no net shift (Barkley 12.4 → 8.8, Charbonnet 15.8 → 13.4,
 Irving 12.2 → 14.5, Hubbard 15.4 → 17.1); TE medians rose 0.7 on average
 (McBride 11.2 → 14.4, Kittle 10.2 → 13.1).
 
+**Vacated and returning volume, as numbers rather than a flag (backs only).**
+(Week 15, 2026.) The under-projection ESPN exploited most was the back
+stepping into a vacated role: Emmett Johnson (11.2 projected, 24.3), Chris
+Rodriguez (7.1, 21.8), Corum (7.7, 28.5), Charbonnet (9.7, 26.5). The model
+had one binary flag (`lead_back_out`) and a 3-game window that still carried
+the absent starter's games. `src/role_volume.py` replaces the information
+with three numbers derived from the feature table after overrides: the
+trailing touches of newly-Out backs, weighted by the share of the window
+they still occupy (a back out for two games frees a third of his volume; one
+out for three frees nothing, the window already reflects it), assigned to the
+first and second remaining backs by trailing touches (`vac_touch_1/2`), and
+the mirror image, the trailing touches of a back returning this week weighted
+by the share of the window he missed (`ret_touch`), which falls on every
+remaining back. Tested on 2025 wf, 2024 wf (trained on 2025 + 2024 prior
+weeks) and 2026 live wk 9–14, top-N + emerging
+(`notebooks/role_volume_experiment.py`, `results/role_volume_experiment*.csv`):
+
+| RB | 2025 wf | 2024 wf | 2026 live |
+|---|---|---|---|
+| base (flag only) | 6.43 / 0.434 | 6.29 / 0.330 | 7.00 / 0.376 |
+| + vacated + returning | **6.40 / 0.440** | **6.26 / 0.333** | **6.92 / 0.407** |
+| bias on backs with vacated volume | −0.8 → +0.3 (n=14) | −2.6 → −1.1 (n=19) | −2.6 → −1.3 (n=26) |
+
+Three for three, so it is in the RB usage set. For receivers the target
+version was better on 2025 (6.21 → 6.16), neutral on 2024 and worse on 2026
+live (6.43 → 6.50, the receivers with vacated targets over-projected by a
+point), and for tight ends it was noise, so WR/TE keep the flag only. Ridge
+shrinkage was ruled out as the cause of the elite under-projection first:
+alpha 1, 5, 20 and 50 score the same, gradient boosting is worse in all nine
+position-season cells (`results/alpha_experiment.csv`), and the elite bias
+is a 2026 pattern only (2025 unbiased, 2024 elite RBs *over*-projected +3.1).
+Week 15: Javonte Williams 13.5 → 15.6 (Kendre Miller Out, 14.8 touches
+freed), Irving 12.2 → 14.8, Emanuel Wilson 6.5 → 9.4; Emmett Johnson off the
+board with Walker back.
+
+**ESPN's projections are now a stored benchmark.** (Week 15, 2026.) The API
+behind fantasy.espn.com/football/players/projections
+(`src/espn_bench.py`, PPR default league) returns every player's weekly
+projection and actual for the current and previous season, including past
+weeks' final pre-game projections, so the earlier weeks were graded against
+ESPN after the fact and the ESPN column is filled above. Graded on our
+logged boards (players with actuals and an ESPN projection > 0):
+
+| Weeks | n | our median | our mean | ESPN | season avg |
+|---|---|---|---|---|---|
+| 9–14, boards as logged | 759 | 5.90 | 6.05 | 5.84 | — |
+| 11–14, boards as logged | 585 | 5.72 | 5.82 | 5.66 | 6.07 |
+| 11–14, re-projected with the week-15 model | 585 | **5.70** | 5.78 | 5.66 | 6.07 |
+
+By position (11–14, current model): QB 6.36 vs ESPN 6.65, TE 4.19 vs 4.24,
+WR 5.87 vs 5.79, RB 5.88 vs 5.61. The median is closer than ESPN on 50% of
+players; the gap is 0.04 points on 585 player-weeks, inside noise. The
+remaining deficit is concentrated where our median sits 6+ points under
+ESPN's (16 cases: actual 20.4, ours 10.1, ESPN 17.6): elite backs and
+receivers in a season where the stars have out-scored their usage, plus
+the returning-starter weeks (Walker wk 13: 12.7 vs 18.4, scored 19.0;
+Montgomery wk 11: 6.5 vs 13.7, scored 15.4) where the return discount and a
+stale trailing window stack. Where we win: quarterbacks every week, and
+players ESPN zeroed on stale injury news who played. ESPN's zeros are also
+a useful Friday signal: for week 15 it has Irving, Lawrence, Judkins,
+Waller, Abdullah and McCord (job open, Willis on IR) at 0 before any
+designation. `run_daily.sh` now pulls the file and fills the `espn` column
+on the board each evening, so the Monday grading compares directly.
+
 ## Tested and rejected: these don't improve weekly projections
 
 - Team-level line metrics (adjusted line yards, stuff rate, sack rate,
@@ -395,18 +459,18 @@ Irving 12.2 → 14.5, Hubbard 15.4 → 17.1); TE medians rose 0.7 on average
 | 8 TNF | 9 GB/CAR players | 5.5 | 5.6 | 15/16 in range; ESPN "Shaky" WRs scored 55.5 combined |
 | 8 | 15 QBs | 7.6 | **7.0** | ESPN closer on 8/15; our regression on top QBs too heavy |
 | 8 MNF | CHI/SEA | all in range | — | Narrative wrong (possession), numbers fine |
-| 9 | 83 board players (BUF/MIN pending) | 6.2 (mean), 6.0 (median) | — | Season average 5.9 beat the model; naive 7.1. Coverage 86%. TE rank 0.75, QB 0.28 |
+| 9 | 83 board players (BUF/MIN pending) | 6.2 (mean), 6.0 (median) | 6.05 (API, graded week 15) | Season average 5.9 beat the model; naive 7.1. Coverage 86%. TE rank 0.75, QB 0.28 |
 | 9 | 7 roster players | 4.6 | **4.0** | ESPN higher on Bowers/Coleman/Collins and right each time |
 | 9 | 14 game winners | 14/14 | Vegas 13/14 |
-| 10 | 91 board players (LAC/BAL pending) | 7.4 (mean), 7.0 (median) | — | Season average 7.0; high-scoring week (SF–DAL 46–40). Coverage 75%. Usage labels: "elite/high" utilization beat projection by +1.2/+2.2, "mid/low" fell short by −1.8/−1.6 |
+| 10 | 91 board players (LAC/BAL pending) | 7.4 (mean), 7.0 (median) | 6.80 (API, graded week 15) | Season average 7.0; high-scoring week (SF–DAL 46–40). Coverage 75%. Usage labels: "elite/high" utilization beat projection by +1.2/+2.2, "mid/low" fell short by −1.8/−1.6 |
 | 10 | 13 game winners | 9/13 | Vegas 9/13 | Same picks as the market; missed NYG, GB, NO, HOU | EPA-margin + starter check; only GB@NE differed from the closing line |
-| 11 | 144 board players (final, incl. CIN/WAS; 5 DNPs excluded: Bowers, Klubnik, Estime, Lambert-Smith, Gadsden) | 5.38 (mean), 5.06 (median) | — | Season average 5.46, naive 6.23; median beat the season average at QB (5.00 vs 6.07), RB (5.22 vs 5.57), WR (4.95 vs 5.42), lost at TE (5.13 vs 4.71). Coverage 85% (QB 96, RB 82, TE 82, WR 83). Rank: RB 0.64, WR 0.49, QB 0.41, TE 0.10. Bias vs median +0.7 to +1.5 at every utilization label (mean −0.8 elite, ±0.3 otherwise). Flags: soft run D 1/13 p90 hits (Coleman 34.9), 5/13 beat p50; emerging 4/11 beat projection (Coleman +23, E. Johnson +9, Mendoza +11, Hill +12; Nix, Lemon, Skattebo, Allgeier short); sole-sub Johnson 15.0 → 24.3; returning Montgomery 10.2 → 15.4, Evans 8.1 → 22.9, Smith 9.7 → 9.1. No extreme-weather flags. Starter miss: Klubnik projected for NYJ, Geno Smith started (19.4). MNF: Chase 19.6 → 8.1, A. Williams 6.3 → 21.2 (WAS 22–20) |
+| 11 | 144 board players (final, incl. CIN/WAS; 5 DNPs excluded: Bowers, Klubnik, Estime, Lambert-Smith, Gadsden) | 5.38 (mean), 5.06 (median) | 5.13 (143) (API, graded week 15) | Season average 5.46, naive 6.23; median beat the season average at QB (5.00 vs 6.07), RB (5.22 vs 5.57), WR (4.95 vs 5.42), lost at TE (5.13 vs 4.71). Coverage 85% (QB 96, RB 82, TE 82, WR 83). Rank: RB 0.64, WR 0.49, QB 0.41, TE 0.10. Bias vs median +0.7 to +1.5 at every utilization label (mean −0.8 elite, ±0.3 otherwise). Flags: soft run D 1/13 p90 hits (Coleman 34.9), 5/13 beat p50; emerging 4/11 beat projection (Coleman +23, E. Johnson +9, Mendoza +11, Hill +12; Nix, Lemon, Skattebo, Allgeier short); sole-sub Johnson 15.0 → 24.3; returning Montgomery 10.2 → 15.4, Evans 8.1 → 22.9, Smith 9.7 → 9.1. No extreme-weather flags. Starter miss: Klubnik projected for NYJ, Geno Smith started (19.4). MNF: Chase 19.6 → 8.1, A. Williams 6.3 → 21.2 (WAS 22–20) |
 | 11 | 13 game winners (final) | 9/13 | Vegas 9/13 | Same picks as the market; missed JAX (NYG won), LAC (NYJ won), PIT (PHI won), CIN (WAS won 22–20 on MNF) |
-| 12 | 150 board players (final, incl. CAR/TB; Higgins, Flournoy DNP excluded) | 6.28 (mean), 6.22 (median) | — | Season average 6.43, naive 7.02; median beat the season average at QB (5.57 vs 7.14), WR (5.47 vs 5.76), TE (4.63 vs 5.07), lost at RB (8.70 vs 7.70) in a huge RB week (Gibbs 48.2, Hubbard 44.0, Stevenson 42.0, J. Williams 33.3, Taylor 32.9, Irving 29.7, Corum 28.5). Coverage 77% (QB 75, RB 72, WR 83, TE 75). Rank: WR 0.51, QB 0.36, RB 0.35, TE 0.35. Bias (median − actual): elite −4.8, high −3.1, low −1.5, mid +0.2, QB +1.6; mean −3.4 elite, +1.7 mid, +1.6 QB. Flags: soft run D 2/14 p90 hits (Taylor 32.9, Irving 29.7), 6/14 beat p50 (Barkley 0.7 on a stinger, Hall 2.3, Kamara 2.3); emerging 6/10 beat projection (Corum +21, Ward +12, E. Johnson +10, Pollard +3, Hurst +2, Mendoza +0.4; Skattebo, McConkey, Moore, Gainwell short). No extreme-weather flags, no returning/sole-sub players. Biggest misses: Stevenson 8.6 → 42.0, D. Smith 12.4 → 43.0, Hubbard 12.6 → 44.0, Gibbs 22.5 → 48.2, Coker 6.7 → 28.2, Chase 17.8 → 2.5, Milton 15.7 → 30.7, J. Johnson (ARI) 12.6 → −1.2. MNF: six of ten CAR/TB board players cleared p90 against a TB defense rated best in the league on QB effect |
+| 12 | 150 board players (final, incl. CAR/TB; Higgins, Flournoy DNP excluded) | 6.28 (mean), 6.22 (median) | 6.13 (API, graded week 15) | Season average 6.43, naive 7.02; median beat the season average at QB (5.57 vs 7.14), WR (5.47 vs 5.76), TE (4.63 vs 5.07), lost at RB (8.70 vs 7.70) in a huge RB week (Gibbs 48.2, Hubbard 44.0, Stevenson 42.0, J. Williams 33.3, Taylor 32.9, Irving 29.7, Corum 28.5). Coverage 77% (QB 75, RB 72, WR 83, TE 75). Rank: WR 0.51, QB 0.36, RB 0.35, TE 0.35. Bias (median − actual): elite −4.8, high −3.1, low −1.5, mid +0.2, QB +1.6; mean −3.4 elite, +1.7 mid, +1.6 QB. Flags: soft run D 2/14 p90 hits (Taylor 32.9, Irving 29.7), 6/14 beat p50 (Barkley 0.7 on a stinger, Hall 2.3, Kamara 2.3); emerging 6/10 beat projection (Corum +21, Ward +12, E. Johnson +10, Pollard +3, Hurst +2, Mendoza +0.4; Skattebo, McConkey, Moore, Gainwell short). No extreme-weather flags, no returning/sole-sub players. Biggest misses: Stevenson 8.6 → 42.0, D. Smith 12.4 → 43.0, Hubbard 12.6 → 44.0, Gibbs 22.5 → 48.2, Coker 6.7 → 28.2, Chase 17.8 → 2.5, Milton 15.7 → 30.7, J. Johnson (ARI) 12.6 → −1.2. MNF: six of ten CAR/TB board players cleared p90 against a TB defense rated best in the league on QB effect |
 | 12 | 16 game winners (final) | 11/16 | Vegas 11/16 | Same picks as the market; missed DAL (PHI won 39–38 with Milton starting), DEN (PIT 27–5, Rudolph's first start), SEA (SF 20–17, Mac Jones' first start), CLE (LV won 16–13 in the rain), TB (CAR won 38–20 outright on MNF) |
-| 13 | 144 board players (final, incl. DAL/SEA; N. Harris, Higgins, Ridley, Sutton, Horton DNP excluded) | 5.63 (mean), 5.57 (median) | — | Season average 6.05, naive 6.82; median beat the season average at every position: QB (6.78 vs 7.95), RB (4.56 vs 5.28), WR (6.59 vs 6.76), TE (3.57 vs 3.70). Coverage 83% (QB 84, RB 87, TE 88, WR 77). Rank: TE 0.41, RB 0.38, WR 0.23, QB 0.07. Bias (median − actual): mid −2.1, low −1.9, elite −1.8, high −1.5, QB +0.3 (mean −0.6 elite, −0.2 to −0.6 otherwise, QB +0.1) — the median under-projected every skill label for the second straight week. Flags: soft run D 1/13 p90 hits (Charbonnet 26.5), 7/13 beat p50 (McCaffrey 24.8, A. Jones 16.8, Wilson 11.2; Rodriguez 3.2, Abdullah 8.9); emerging 12/20 beat projection (Odunze +20, Ward +12, Concepcion +12, DeVito +10, Sanders +7, Stevenson +5, Croskey-Merritt +4; Hampton −7, Rodriguez −9, Herbert −5, E. Johnson −4); returning Walker 12.4 → 19.0, Wilson 7.0 → 11.2, Addison 6.7 → 6.1. No extreme-weather flags, no sole-sub players. Injury exits: Daniels 17.8 → 0.4 (ankle, 1st quarter), Penix 16.2 → 0.0 (shoulder, one drive). Biggest misses: Jefferson 14.7 → 40.9, Bryant 7.4 → 31.5, Odunze 9.6 → 29.9, Tate 11.5 → 30.7, K. Allen 5.0 → 22.9, Charbonnet 11.0 → 26.5, Allgeier 7.4 → 21.8, Chase 15.2 → 29.2, Smith-Njigba 19.0 → 5.2, Golden 12.1 → 25.6, Darnold 19.4 → 6.3; 15 cleared p90, 10 under p10. MNF (SEA 36–10): Charbonnet 11.0 → 26.5 and Barner 8.5 → 16.6 cleared p90, Smith-Njigba 19.0 → 5.2 and Darnold 19.4 → 6.3 (14 attempts) fell under p10, Lamb 15.2 → 20.9, Pickens 12.3 → 5.3, Prescott 15.3 → 7.8, J. Williams 13.1 → 7.6 |
+| 13 | 144 board players (final, incl. DAL/SEA; N. Harris, Higgins, Ridley, Sutton, Horton DNP excluded) | 5.63 (mean), 5.57 (median) | 5.60 (API, graded week 15) | Season average 6.05, naive 6.82; median beat the season average at every position: QB (6.78 vs 7.95), RB (4.56 vs 5.28), WR (6.59 vs 6.76), TE (3.57 vs 3.70). Coverage 83% (QB 84, RB 87, TE 88, WR 77). Rank: TE 0.41, RB 0.38, WR 0.23, QB 0.07. Bias (median − actual): mid −2.1, low −1.9, elite −1.8, high −1.5, QB +0.3 (mean −0.6 elite, −0.2 to −0.6 otherwise, QB +0.1) — the median under-projected every skill label for the second straight week. Flags: soft run D 1/13 p90 hits (Charbonnet 26.5), 7/13 beat p50 (McCaffrey 24.8, A. Jones 16.8, Wilson 11.2; Rodriguez 3.2, Abdullah 8.9); emerging 12/20 beat projection (Odunze +20, Ward +12, Concepcion +12, DeVito +10, Sanders +7, Stevenson +5, Croskey-Merritt +4; Hampton −7, Rodriguez −9, Herbert −5, E. Johnson −4); returning Walker 12.4 → 19.0, Wilson 7.0 → 11.2, Addison 6.7 → 6.1. No extreme-weather flags, no sole-sub players. Injury exits: Daniels 17.8 → 0.4 (ankle, 1st quarter), Penix 16.2 → 0.0 (shoulder, one drive). Biggest misses: Jefferson 14.7 → 40.9, Bryant 7.4 → 31.5, Odunze 9.6 → 29.9, Tate 11.5 → 30.7, K. Allen 5.0 → 22.9, Charbonnet 11.0 → 26.5, Allgeier 7.4 → 21.8, Chase 15.2 → 29.2, Smith-Njigba 19.0 → 5.2, Golden 12.1 → 25.6, Darnold 19.4 → 6.3; 15 cleared p90, 10 under p10. MNF (SEA 36–10): Charbonnet 11.0 → 26.5 and Barner 8.5 → 16.6 cleared p90, Smith-Njigba 19.0 → 5.2 and Darnold 19.4 → 6.3 (14 attempts) fell under p10, Lamb 15.2 → 20.9, Pickens 12.3 → 5.3, Prescott 15.3 → 7.8, J. Williams 13.1 → 7.6 |
 | 13 | 14 game winners (final) | 8/14 | Vegas 8/14 | Differed from the market twice: KC@LA (took KC +1.5, won 17–10) and JAX@CHI (took JAX +3 on the EPA margin, CHI won 27–9). Both missed CIN (CLE 27–10), WAS (Daniels hurt, TEN 27–20), PHI (ARI 39–38), BUF (NE 26–24, DeVito), HOU (PIT 13–10 in the rain). Four of five shared misses were favorites of 2.5–8.5 losing outright. DAL@SEA: SEA 36–10 on MNF (pick correct) |
-| 14 | 148 board players (final, incl. PIT@JAX; Demercado, Rodriguez, Dike, T. Harris, Godwin, Waller DNP excluded) | 5.98 (mean), 6.00 (median) | — | Season average 6.31, naive 6.54; median beat the season average at QB (7.59 vs 9.14), RB (5.38 vs 5.77), TE (3.68 vs 3.88), lost at WR (6.50 vs 6.15). Coverage 76% (QB 63, RB 84, TE 87, WR 72): 27 cleared p90, 9 under p10 — a high-scoring week (BUF 40–37 GB, CAR 52–35 NO, LAC 41–18 LV). Rank: TE 0.74, RB 0.44, WR 0.43, QB 0.21 (all positions 0.48). Bias (median − actual): elite −5.9, QB −2.7, mid −2.3, high −1.4, low +1.2 (mean −4.6 elite, −3.1 QB, +2.2 low) — third straight week the median under-projected elite usage. Flags: soft run D 0/13 p90 hits, 5/13 beat p50 (Charbonnet 16.9, Monangai 16.2, Sampson 16.1, Harvey 15.1, Etienne 14.9; Barkley 6.1, E. Johnson 0.4, Estime 0.8); emerging 11/20 beat projection (Hurst +20, Rattler +16, London +15, Mayfield +13, Tate +12, Richardson +10; E. Johnson −9, DeVito −9, Barkley −8, Abdullah −6). No extreme-weather flags (CLE, CIN and JAX played in steady light rain, all under the bar), no sole-sub players; returning Jordan 6.9 → 6.6, Cooper 8.0 → 4.9. QBs: 12 of 30 beat the median by 4+ (Herbert 14.2 → 32.6, Rattler 14.4 → 30.9, Allen 19.1 → 35.1, Darnold 15.0 → 29.4, Love 15.4 → 29.3, McCord 5.0 → 18.1) against Milton 15.0 → 2.0 (pulled), Cousins 16.5 → 4.5, DeVito 11.8 → 2.8, Lawrence 15.6 → 7.2. Biggest misses: Smith-Njigba 16.5 → 42.1, Hubbard 14.2 → 39.5, Hurst 5.2 → 25.5, J. Williams 11.7 → 31.5, Johnston 6.5 → 24.6, D. Smith 15.1 → 0.0. MNF (JAX 27–9): Meyers 8.3 → 23.8 cleared p90 (9-88-1 on 12 targets), Lawrence 15.6 → 7.2 (175 yds; the win came from the run game and defense), Tuten 10.1 → 13.9, Metcalf 7.0 → 12.1, Freiermuth 7.4 → 9.2, Warren 9.8 → 9.4, Rudolph 9.3 → 7.8, Abdullah 5.7 → 0.0 (no touches; Dobbins 10.7 in his debut was not on the board) |
+| 14 | 148 board players (final, incl. PIT@JAX; Demercado, Rodriguez, Dike, T. Harris, Godwin, Waller DNP excluded) | 5.98 (mean), 6.00 (median) | 5.74 (API, graded week 15) | Season average 6.31, naive 6.54; median beat the season average at QB (7.59 vs 9.14), RB (5.38 vs 5.77), TE (3.68 vs 3.88), lost at WR (6.50 vs 6.15). Coverage 76% (QB 63, RB 84, TE 87, WR 72): 27 cleared p90, 9 under p10 — a high-scoring week (BUF 40–37 GB, CAR 52–35 NO, LAC 41–18 LV). Rank: TE 0.74, RB 0.44, WR 0.43, QB 0.21 (all positions 0.48). Bias (median − actual): elite −5.9, QB −2.7, mid −2.3, high −1.4, low +1.2 (mean −4.6 elite, −3.1 QB, +2.2 low) — third straight week the median under-projected elite usage. Flags: soft run D 0/13 p90 hits, 5/13 beat p50 (Charbonnet 16.9, Monangai 16.2, Sampson 16.1, Harvey 15.1, Etienne 14.9; Barkley 6.1, E. Johnson 0.4, Estime 0.8); emerging 11/20 beat projection (Hurst +20, Rattler +16, London +15, Mayfield +13, Tate +12, Richardson +10; E. Johnson −9, DeVito −9, Barkley −8, Abdullah −6). No extreme-weather flags (CLE, CIN and JAX played in steady light rain, all under the bar), no sole-sub players; returning Jordan 6.9 → 6.6, Cooper 8.0 → 4.9. QBs: 12 of 30 beat the median by 4+ (Herbert 14.2 → 32.6, Rattler 14.4 → 30.9, Allen 19.1 → 35.1, Darnold 15.0 → 29.4, Love 15.4 → 29.3, McCord 5.0 → 18.1) against Milton 15.0 → 2.0 (pulled), Cousins 16.5 → 4.5, DeVito 11.8 → 2.8, Lawrence 15.6 → 7.2. Biggest misses: Smith-Njigba 16.5 → 42.1, Hubbard 14.2 → 39.5, Hurst 5.2 → 25.5, J. Williams 11.7 → 31.5, Johnston 6.5 → 24.6, D. Smith 15.1 → 0.0. MNF (JAX 27–9): Meyers 8.3 → 23.8 cleared p90 (9-88-1 on 12 targets), Lawrence 15.6 → 7.2 (175 yds; the win came from the run game and defense), Tuten 10.1 → 13.9, Metcalf 7.0 → 12.1, Freiermuth 7.4 → 9.2, Warren 9.8 → 9.4, Rudolph 9.3 → 7.8, Abdullah 5.7 → 0.0 (no touches; Dobbins 10.7 in his debut was not on the board) |
 | 14 | 15 game winners (final) | 10/15 | Vegas 10/15 | Same picks as the market all week; missed BAL (TB 33–32), PHI (IND 27–0), HOU (WAS 22–19 OT), LV (LAC 41–18), KC (CIN 30–20 in the rain) — all five favorites of 2.5–3 losing outright, four at home. BUF@GB: BUF 40–37 on SNF (pick correct). PIT@JAX: JAX 27–9 on MNF (pick correct; JAX −6.5 covered) |
 
 Open question after 4 weeks: the model regresses high-usage stars harder than
