@@ -142,8 +142,10 @@ opponent's blitz rate.
 - **Returning players** (first game after 3+ missed): projected from the pre-absence window, then × RB 1.0 / WR 1.0 / TE 0.9 / QB 0.65 (3–4 missed) or RB 0.9 / WR 0.8 / TE 0.65 / QB 0.65 (5+). The old 0.80/0.85 factors double-counted the model's own regression (FINDINGS, week 15).
 - **Rerun Saturday** against the final injury report before grading.
 - **Grade every Monday**: fill the `actual` column in that week's log in
-  `results/`, compare MAE and rank vs ESPN and vs the naive baseline, and check
-  80% coverage.
+  `results/`, compare MAE and rank vs the `espn` column (stored on the board
+  by `run_daily.sh`; `python src/espn_bench.py grade 2026 <week>` prints the
+  head-to-head), vs the season average and the naive baseline, and check 80%
+  coverage. The goal is to beat ESPN on the median; weeks 11–14 are even.
 
 ## Validation on 2025 (walk-forward, weeks 7–18)
 
