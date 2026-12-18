@@ -644,6 +644,11 @@ on the board each evening, so the Monday grading compares directly.
   centred, it helps WR (adopted) but is mixed for RB (2024 worse, live
   better) and worse for TE in two of three sets.
 
+- A coming-off-the-bye flag (week 15 2026; `notebooks/bye_flag_experiment.py`):
+  mixed and within noise at every position on 2024 wf, 2025 wf and 2026 live
+  (RB −0.01/−0.01/+0.02, WR 0/+0.02/0, TE −0.01/+0.03/+0.02, QB 0/0/0 on the
+  median). Rejected; the implied total already carries whatever rest is worth.
+
 ## Live results, 2026
 
 | Week | Set | Our MAE | ESPN MAE | Notes |
