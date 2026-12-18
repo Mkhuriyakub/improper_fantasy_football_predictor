@@ -42,10 +42,10 @@ or 25+ mph sustained) is manual: QB −4, WR/TE −35% of the mean, RBs noted
 actuals) for ~740 players in `data/espn_proj_2026.csv`; `fill` writes the
 `espn` column on a board, `grade` scores our median/mean against ESPN on the
 graded boards. `run_daily.sh` runs pull + fill after the board. Weeks 11–14 re-projected
-with the final week-15 model: our median 5.63 vs ESPN 5.66; 2025
-walk-forward, weeks 7–18: 6.02 vs 6.22 on top-N + emerging players, closer
-in 11 of 12 weeks (P = 0.99); 2024 walk-forward: 6.25 vs 6.15, ESPN ahead
-(P = 0.10). Ahead on balance; weeks 15+ are the clean test
+with the final week-15 model: our median 5.62 vs ESPN 5.66; 2025
+walk-forward, weeks 7–18: 6.01 vs 6.22 on top-N + emerging players, closer
+in 11 of 12 weeks (P = 0.99); 2024 walk-forward: 6.23 vs 6.15, ESPN ahead
+(P = 0.13). Ahead on balance; weeks 15+ are the clean test
 (`notebooks/espn_head_to_head_2025.py`, `_2024.py`; see FINDINGS).
 
 ## Validation suite
