@@ -361,6 +361,23 @@ Week 15: Javonte Williams 13.5 → 15.6 (Kendre Miller Out, 14.8 touches
 freed), Irving 12.2 → 14.8, Emanuel Wilson 6.5 → 9.4; Emmett Johnson off the
 board with Walker back.
 
+**Share of the pie × size of the pie, for backs.** (Week 15, 2026.) A sweep
+of candidate inputs added one at a time to the current sets and scored on
+2024 wf, 2025 wf and 2026 live wk 11–14
+(`notebooks/feature_sweep_experiment.py`, `results/feature_sweep_experiment.csv`):
+last-game emphasis (snap share last game, snap trend, touches/targets last
+game), volatility, experience, and products of a player's share with his
+team's volume or the game's implied total. One family is a clear win for
+backs: trailing touch share × implied team total and red-zone share ×
+implied total — the linear model cannot form the product, and the
+implied total alone is a weak input because it says nothing about who gets
+the work. RB mean MAE 6.26 → 6.16 (2024), 6.40 → 6.35 (2025), 6.65 → 6.52
+(live); median 6.23 → 6.17, 6.42 → 6.35, 6.70 → 6.45; rank up in all three.
+The same products for receivers and tight ends were noise (±0.02), as were
+expected touches (share × plays) and expected targets (share × dropbacks),
+and every last-game input. In the RB usage set as `touch_share_x_total`,
+`rz_share_x_total`.
+
 **The returning-player discount was double-counting for backs and receivers.**
 (Week 15, 2026.) The ladder never scores returning players (they are
 excluded from the training and validation rows), so the 2019–25 discount
@@ -393,11 +410,16 @@ logged boards (players with actuals and an ESPN projection > 0):
 |---|---|---|---|---|---|
 | 9–14, boards as logged | 759 | 5.90 | 6.05 | 5.84 | — |
 | 11–14, boards as logged | 585 | 5.72 | 5.82 | 5.66 | 6.07 |
-| 11–14, re-projected with the week-15 model | 585 | **5.70** | 5.78 | 5.66 | 6.07 |
+| 11–14, re-projected with the week-15 model (two seasons, role volume) | 585 | 5.70 | 5.78 | 5.66 | 6.07 |
+| 11–14, re-projected with the final week-15 model (+ share × total, return factors) | 585 | **5.65** | 5.77 | 5.66 | 6.07 |
 
-By position (11–14, current model): QB 6.36 vs ESPN 6.65, TE 4.19 vs 4.24,
-WR 5.87 vs 5.79, RB 5.88 vs 5.61. The median is closer than ESPN on 50% of
-players; the gap is 0.04 points on 585 player-weeks, inside noise. The
+By position (11–14, final model): QB 6.36 vs ESPN 6.65, TE 4.19 vs 4.24,
+WR 5.88 vs 5.79, RB 5.70 vs 5.61; by week 4.99 / 6.14 / 5.54 / 5.91 vs
+5.13 / 6.13 / 5.60 / 5.74. The median is closer than ESPN on 50% of
+players: dead even on 585 player-weeks. The live set was one of the three
+selection criteria for the week-15 changes, so this number carries some
+selection optimism; the 2024 and 2025 walk-forwards are the clean tests,
+and week 15 onward is the real one. The
 remaining deficit is concentrated where our median sits 6+ points under
 ESPN's (16 cases: actual 20.4, ours 10.1, ESPN 17.6): elite backs and
 receivers in a season where the stars have out-scored their usage, plus

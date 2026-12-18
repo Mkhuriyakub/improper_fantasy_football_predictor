@@ -41,8 +41,8 @@ or 25+ mph sustained) is manual: QB −4, WR/TE −35% of the mean, RBs noted
 `python src/espn_bench.py pull 2026` stores ESPN's weekly PPR projections (and
 actuals) for ~740 players in `data/espn_proj_2026.csv`; `fill` writes the
 `espn` column on a board, `grade` scores our median/mean against ESPN on the
-graded boards. `run_daily.sh` runs pull + fill after the board. Weeks 11–14:
-our median 5.70 vs ESPN 5.66 (see FINDINGS).
+graded boards. `run_daily.sh` runs pull + fill after the board. Weeks 11–14 re-projected
+with the week-15 model: our median 5.65 vs ESPN 5.66 (see FINDINGS).
 
 ## Validation suite
 
@@ -185,7 +185,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Diagnostics on the board:** success rate and low-percentage-throw rate next to EPA (repeatability), new-starter flag.
 
 ### Running back (ladder: "usage"; trained on 2024 + 2025)
-- **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; lead-back flag; lead back Out this week; vacated touches of newly-Out backs (1st / 2nd remaining back, window-weighted) and the trailing touches of a returning back (`src/role_volume.py`, week 15: three-for-three on 2024 wf, 2025 wf, 2026 live).
+- **Usage:** touches, carries, targets last 3 (snap-weighted); touch share; goal-line and red-zone share; touch share × implied total and red-zone share × implied total (week 15: better on 2024 wf, 2025 wf, 2026 live); lead-back flag; lead back Out this week; vacated touches of newly-Out backs (1st / 2nd remaining back, window-weighted) and the trailing touches of a returning back (`src/role_volume.py`, week 15: three-for-three on 2024 wf, 2025 wf, 2026 live).
 - **Script:** player-specific script sensitivity (share when trailing vs close) × probability of trailing from the spread.
 - **The player:** draft pick, experience, prior-season PPR per opportunity (shrunk, 150-opp prior), prior-season opportunities/g. Separates "thrust into volume" from "earned it".
 - **Opponent (structural):** + 10 × the defense's QB effect (receiving work is part of the passing game).
