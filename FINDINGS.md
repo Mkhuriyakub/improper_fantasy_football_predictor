@@ -492,6 +492,20 @@ on the board each evening, so the Monday grading compares directly.
 - Early trailing (7+ in the first half) from pregame tendencies: spread alone
   AUC 0.63; adding first-half tendencies made it worse.
 
+- Receiver inputs, week 15 2026, each tested on 2024 wf, 2025 wf and 2026 live
+  (`results/feature_sweep_experiment_pass.csv`, `results/ngs_receiving_experiment.csv`):
+  target share × team pass EPA, × the quarterback's efficiency, × pass success
+  rate, × new-starter flag, × the opponent's QB effect, × pressure rate; air-yards
+  share × implied total; expected targets (share × dropbacks); and walk-forward
+  Next Gen Stats receiving quality (average separation, cushion, YAC above
+  expectation, catch rate, intended air yards; target-weighted, prior season at
+  half weight, 30-target prior). None moved the WR or TE median by more than
+  0.03 in any set; the WR quantile model gives them zero weight. For
+  quarterbacks, attempts × efficiency and dropbacks × implied total were also
+  neutral. The receiver models are at a local optimum for products of the
+  inputs they already have; the remaining 2026 WR gap to ESPN (0.09) is the
+  elite-receiver season effect noted above.
+
 ## Live results, 2026
 
 | Week | Set | Our MAE | ESPN MAE | Notes |
