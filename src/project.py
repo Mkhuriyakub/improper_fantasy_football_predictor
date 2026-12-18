@@ -355,7 +355,17 @@ for pos, grp in GROUPS.items():
     sc_q = StandardScaler().fit(Xa_q)
     Xa_qs, Xb_qs = sc_q.transform(Xa_q), sc_q.transform(Xb_q)
     q10 = QuantileRegressor(quantile=0.10, alpha=0.01, solver="highs").fit(Xa_s, tr.fp)
-    q50 = QuantileRegressor(quantile=0.50, alpha=Q50_ALPHA.get(pos, 0.01), solver="highs").fit(Xa_s, tr.fp)
+    if pos == "QB":
+        # QB median on the split model's inputs (passing + rushing features) instead of the total-points set: 2024 wf
+        # 6.56 -> 6.48, 2025 wf 6.69 -> 6.62, 2026 live 6.69 -> 6.69, rank up in all three
+        # (notebooks/qb_median_inputs_experiment.py). Removes the mean/median input inconsistency noted in MODEL.md.
+        cols_m = list(dict.fromkeys(_QB_PASS_BASE + COMMON_ENV + _QB_PASS_TAIL + QB_RUSH))
+        Xa_m, Xb_m = fill(tr, te, cols_m)
+        sc_m = StandardScaler().fit(Xa_m)
+        Xa_ms, Xb_ms = sc_m.transform(Xa_m), sc_m.transform(Xb_m)
+    else:
+        Xa_ms, Xb_ms = Xa_s, Xb_s
+    q50 = QuantileRegressor(quantile=0.50, alpha=Q50_ALPHA.get(pos, 0.01), solver="highs").fit(Xa_ms, tr.fp)
     q90 = QuantileRegressor(quantile=0.90, alpha=0.01, solver="highs").fit(Xa_qs, tr.fp)
     # structural defense adjustment: the opponent's measured effect on quarterbacks, applied to the whole passing game
     # plus wind (2019-25 outdoor games, net of the Vegas total: -0.095 QB passing pts per mph; pass catchers share
@@ -384,7 +394,7 @@ for pos, grp in GROUPS.items():
     te["mean"] = ((te.mean_pass + te.mean_rush) if pos == "QB" else (te.fp_season if use_season else med.predict(Xb_s))) * te.return_factor + te.def_adj
     if pos == "QB":
         te["mean_pass"] = te.mean_pass * te.return_factor + te.def_adj
-    te["p10"], te["p50"], te["p90"] = q10.predict(Xb_s), q50.predict(Xb_s), q90.predict(Xb_qs)
+    te["p10"], te["p50"], te["p90"] = q10.predict(Xb_s), q50.predict(Xb_ms), q90.predict(Xb_qs)
     # separately fit quantiles can cross on unusual inputs (week 12: a 12%-snap back with 11 touches/g projected
     # p50 -2.0 below p10 -0.2); enforce p10 <= p50 <= p90 by sorting the three, which leaves ordinary rows untouched
     qs = np.sort(te[["p10", "p50", "p90"]].values, axis=1)

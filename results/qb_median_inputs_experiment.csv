@@ -1,0 +1,19 @@
+test,variant,alpha,n,p50_MAE,rank,bias
+2025wf,total inputs (current),0.03,219,6.689,0.161,0.67
+2025wf,total inputs (current),0.01,219,6.715,0.159,0.86
+2025wf,split inputs,0.03,219,6.624,0.225,0.6
+2025wf,split inputs,0.01,219,6.647,0.207,0.84
+2025wf,both,0.03,219,6.652,0.184,0.61
+2025wf,both,0.01,219,6.647,0.207,0.84
+2024wf,total inputs (current),0.03,222,6.562,0.319,-1.08
+2024wf,total inputs (current),0.01,222,6.497,0.353,-0.85
+2024wf,split inputs,0.03,222,6.48,0.37,-1.15
+2024wf,split inputs,0.01,222,6.45,0.343,-0.82
+2024wf,both,0.03,222,6.486,0.361,-1.07
+2024wf,both,0.01,222,6.445,0.341,-0.83
+2026live,total inputs (current),0.03,107,6.686,0.262,0.32
+2026live,total inputs (current),0.01,107,6.697,0.29,0.49
+2026live,split inputs,0.03,107,6.688,0.299,0.07
+2026live,split inputs,0.01,107,6.747,0.285,0.09
+2026live,both,0.03,107,6.667,0.281,0.11
+2026live,both,0.01,107,6.733,0.29,0.11

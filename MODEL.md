@@ -186,7 +186,7 @@ keeps whichever wins; the current selection is noted per position.
 - **Opponent (structural):** + 10 × the defense's individual effect on QBs (vs their own averages). This is the Minnesota number.
 - **Rushing (separate ridge):** rush yards/carries/rush pts last 3 and season, spread, implied total, red-zone plays, opponent rush EPA and line yards allowed. Matchup-proof floor; summed with passing.
 - **Not used:** pedigree (no gain), QB × defense interaction (no gain).
-- **Range:** quantile models on total-points inputs (known inconsistency with the split mean), shifted by the defense adjustment; the QB median uses L1 alpha 0.03 (others 0.01; week 15).
+- **Range:** the median on the split inputs (passing + rushing features, L1 alpha 0.03; week 15), p10/p90 on the total-points inputs, all shifted by the defense adjustment.
 - **Diagnostics on the board:** success rate and low-percentage-throw rate next to EPA (repeatability), new-starter flag.
 
 ### Running back (ladder: "usage"; trained on 2024 + 2025)
@@ -236,7 +236,7 @@ plain season average, so the validation ladder and the architecture change.
 2. ~~Returning-teammate flag (Hall/Allen)~~ — done for backs as `ret_touch` (week 15); receivers' version was mixed and is not used.
 3. ~~Extend comps to WR/TE~~ — done (`--wr`). Add the "returning starter"
    case; surface the growth forecast on the weekly board for emerging players.
-3. Keep the quantile models for ranges; move QB quantiles onto split inputs.
+3. ~~Move QB quantiles onto split inputs~~ — median done (week 15); p10/p90 still to test.
 4. Re-pull Vegas lines on game day (schedules file goes stale).
 5. `data/coaching_changes.csv` (season, team, new_dc) zeroes the prior-season
    weight in the explosive-run trait for defenses with a new coordinator; the

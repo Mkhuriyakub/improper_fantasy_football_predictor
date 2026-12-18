@@ -430,6 +430,16 @@ live cases. New factors: 3–4 missed RB 1.0, WR 1.0, TE 0.9, QB 0.65; 5+
 missed RB 0.9, WR 0.8, TE 0.65, QB 0.65. Small samples; revisit with more
 weeks.
 
+**The quarterback median belongs on the split model's inputs.** (Week 15,
+2026; a known gap since week 9.) The QB median had been fit on the
+total-points "usage+env" set while the mean came from passing + rushing
+sub-models with their own inputs, so the two could disagree by 3 points.
+Fitting the median on the split inputs (passing features + environment +
+pass-defense tail + rushing features, alpha 0.03) on 2025 wf, 2024 wf and
+2026 live (`notebooks/qb_median_inputs_experiment.py`): 6.69 → 6.62, 6.56
+→ 6.48, 6.69 → 6.69 MAE and rank 0.16 → 0.23, 0.32 → 0.37, 0.26 → 0.30.
+Adopted; p10 and p90 stay on the total-points inputs (not tested).
+
 **The quarterback median wanted a stronger L1 penalty.** (Week 15, 2026.) The
 median (quantile) models had used alpha 0.01 at every position since they
 were introduced, untuned. Alphas 0–0.1 on 2024 wf, 2025 wf and 2026 live
