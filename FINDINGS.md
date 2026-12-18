@@ -424,6 +424,29 @@ logged boards (players with actuals and an ESPN projection > 0):
 | 11–14, re-projected with the week-15 model (+ share × total, return factors) | 585 | 5.65 | 5.77 | 5.66 | 6.07 |
 | 11–14, re-projected with the final week-15 model (+ QB median alpha 0.03) | 585 | **5.63** | 5.77 | 5.66 | 6.07 |
 
+**Full-season head-to-head, 2025 walk-forward** (`notebooks/espn_head_to_head_2025.py`,
+`results/espn_vs_model_2025_wf.csv`; ESPN's 2025 weekly projections come
+from the same API). The final week-15 model, fit each week on 2024 + the 2025
+weeks before it (WR on 2025 only), against ESPN's pre-game number, weeks 7–18:
+
+| Population | n | our median | our mean | ESPN | season avg | closer than ESPN | weeks closer |
+|---|---|---|---|---|---|---|---|
+| top-N + emerging (ladder) | 1,184 | **6.06** | 6.13 | 6.22 | 6.44 | 53% | 10 of 12 |
+| our top 20/30/30/20 by median (a board) | 1,200 | **6.12** | 6.21 | 6.24 | 6.39 | 52% | — |
+| ESPN's top 20/30/30/20 | 1,200 | **6.22** | 6.27 | 6.36 | 6.52 | 52% | — |
+| everyone with an ESPN projection | 2,167 | **5.47** | 5.56 | 5.50 | 5.75 | 52% | — |
+
+By position (ladder): RB **6.21 vs 6.69**, QB **6.31 vs 6.40**, TE **5.27 vs
+5.38**, WR 6.11 vs 6.11. Paired bootstrap on the ladder population: mean
+difference −0.17 points, 95% CI [−0.32, +0.01], P(ours better) = 0.97; on
+the board population −0.12, P = 0.93. ESPN keeps a small edge on
+within-week rank order (0.47 vs 0.45 ladder), i.e. we are better at the
+level and they at the ordering, mostly at WR. Caveat: the 2025 walk-forward
+was one of the three sets the week-15 changes had to improve on, so the
+model is tuned to it in a weak sense (five accept/reject decisions, scored
+on MAE against our own baseline, never against ESPN); ESPN's number was
+never used in any selection.
+
 By position (11–14, final model): QB 6.26 vs ESPN 6.65, TE 4.19 vs 4.24,
 WR 5.88 vs 5.79, RB 5.70 vs 5.61; by week 4.93 / 6.13 / 5.56 / 5.89 vs
 5.13 / 6.13 / 5.60 / 5.74. The median is closer than ESPN on 51% of
