@@ -572,6 +572,15 @@ on the board each evening, so the Monday grading compares directly.
   inputs they already have; the remaining 2026 WR gap to ESPN (0.09) is the
   elite-receiver season effect noted above.
 
+- Within-season bias correction, per position (week 15 2026; 2024 and 2025
+  walk-forwards, shift = mean(actual − median) over the season's prior weeks,
+  shrunk n/(n+K), scored weeks 10–18): hurts RB, TE and QB in both seasons
+  (the median is already the MAE-optimal point), and for receivers helps 2024
+  (6.73 → 6.65) but hurts 2025 (6.33 → 6.40). Rejected. The WR gap to ESPN is
+  in within-week ordering (rank 0.23 vs 0.29 in 2024, 0.36 vs 0.43 in 2025),
+  not level, which points at information we do not have (depth-chart and
+  injury-driven target redistribution, matchup) rather than calibration.
+
 ## Live results, 2026
 
 | Week | Set | Our MAE | ESPN MAE | Notes |
