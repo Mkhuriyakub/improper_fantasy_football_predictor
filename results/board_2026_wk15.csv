@@ -1,156 +1,156 @@
 rank,tier,utilization,player,position,team,opp,spread,p10,p50,p90,mean,fp_season,fp_l3,snap_l3,carry_share_l3,target_share_l3,rz_share,def_tier,shootout,emerging,status,practice,injury,injury_adj,sole_sub,missed_weeks,return_factor,espn,actual
-1,QB1-a,,Josh Allen,QB,BUF,CHI,-3.0,7.54,21.55,30.98,23.95,22.73,20.12,1.0,0.4,0.0,0.34,above avg,0,0,none,none,,0.0,0,0,1.0,21.48932475,
-2,QB1-a,,Brock Purdy,QB,SF,LAC,-9.5,9.82,21.51,31.22,22.8,22.83,23.72,0.96,0.2,0.0,0.24,avg or below,0,0,none,none,,0.0,0,0,1.0,22.99037122,
-3,QB1-b,,Joe Burrow,QB,CIN,CAR,-3.5,10.15,19.24,30.21,22.89,22.79,14.81,0.97,0.21,0.0,0.47,avg or below,0,0,none,Limited Participation in Practice,ribs,0.0,0,0,1.0,21.87692635,
-4,QB1-b,,Jordan Love,QB,GB,MIA,-13.5,7.94,19.15,28.92,16.84,19.81,20.55,1.0,0.05,0.0,0.55,avg or below,0,0,none,none,,0.0,0,0,1.0,20.28337335,
-5,QB1-b,,Caleb Williams,QB,CHI,BUF,3.0,7.59,18.51,29.29,20.18,18.8,21.11,1.0,0.15,0.0,0.2,avg or below,0,0,none,none,,0.0,0,0,1.0,16.79500353,
-6,QB1-b,,Bo Nix,QB,DEN,LV,-6.5,6.6,17.69,26.82,17.22,14.1,13.19,0.95,0.14,0.0,0.22,avg or below,0,0,none,none,,0.0,0,0,1.0,18.91160791,
-7,QB1-b,,Matthew Stafford,QB,LA,DAL,-4.5,7.29,17.54,28.48,16.64,13.96,6.29,1.0,0.07,0.0,0.45,avg or below,0,0,none,Full Participation in Practice,elbow,0.0,0,0,1.0,15.62740809,
-8,QB1-b,,Bryce Young,QB,CAR,CIN,3.5,7.72,17.48,29.43,16.69,18.4,22.85,1.0,0.03,0.0,0.62,avg or below,0,0,none,Full Participation in Practice,foot,0.0,0,0,1.0,16.9941757,
-9,QB1-b,,Baker Mayfield,QB,TB,NO,-6.5,4.83,17.39,27.55,17.15,13.25,20.84,1.0,0.12,0.0,0.33,avg or below,0,1,none,none,,0.0,0,0,1.0,17.96026153,
-10,QB1-b,,Cam Ward,QB,TEN,IND,-1.5,4.99,17.21,27.46,17.89,16.46,24.02,1.0,0.25,0.0,0.37,avg or below,0,0,none,none,,0.0,0,0,1.0,18.09331345,
-11,QB1-b,,Kirk Cousins,QB,MIN,DET,-3.5,7.59,16.77,26.74,19.33,16.47,11.82,1.0,0.18,0.0,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,14.3554673,
-12,QB1-b,,Sam Darnold,QB,SEA,PHI,-11.5,4.72,16.61,26.81,14.19,14.3,16.0,0.93,0.04,0.0,0.0,avg or below,0,0,none,none,,0.0,0,0,1.0,15.11528049,
-13,QB2-a,,Geno Smith,QB,NYJ,ARI,-4.5,5.53,16.45,26.65,14.87,14.06,15.47,1.0,0.07,0.0,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,17.01556461,
-14,QB2-a,,Anthony Richardson,QB,IND,TEN,1.5,4.08,16.4,29.31,19.08,11.21,21.33,0.69,0.41,0.02,0.2,avg or below,0,1,none,none,,0.0,0,0,1.0,19.90764317,
-15,QB2-a,,Jayden Daniels,QB,WAS,ATL,-5.5,4.42,16.01,25.91,16.06,15.93,10.13,0.71,0.26,0.0,0.2,avg or below,0,0,none,Full Participation in Practice,elbow,0.0,0,0,1.0,18.8902275,
-16,QB2-a,,Dak Prescott,QB,DAL,LA,4.5,6.91,15.93,27.97,15.97,20.86,23.83,0.95,0.13,0.0,0.3,above avg,0,0,none,none,,0.0,0,0,1.0,16.56459664,
-17,QB2-a,,Justin Herbert,QB,LAC,SF,9.5,3.83,15.22,26.77,15.18,13.07,19.99,1.0,0.35,0.0,0.19,avg or below,0,1,none,none,,0.0,0,0,1.0,14.16272273,
-18,QB2-a,,C.J. Stroud,QB,HOU,JAX,-3.5,5.85,14.82,24.61,14.92,19.58,16.54,1.0,0.15,0.0,0.03,good,0,0,none,none,,0.0,0,0,1.0,15.24405419,
-19,QB2-a,,Jared Goff,QB,DET,MIN,3.5,5.62,14.03,25.48,16.18,18.86,18.99,1.0,0.19,0.0,0.19,good,0,0,none,none,,0.0,0,0,1.0,14.99846172,
-20,QB2-a,,Kedon Slovis,QB,ARI,NYJ,4.5,5.06,13.82,25.66,11.51,14.09,18.4,0.59,0.07,0.0,0.33,avg or below,0,1,none,none,,0.0,0,0,1.0,14.12739433,
-21,QB2-a,,J.J. McCarthy,QB,NYG,CLE,-2.5,2.8,13.5,23.59,11.7,11.57,12.92,0.96,0.11,0.0,0.1,above avg,0,0,none,none,,0.0,0,0,1.0,14.09887998,
-22,QB2-a,,Fernando Mendoza,QB,LV,DEN,6.5,3.35,13.4,24.44,12.48,12.26,15.42,0.93,0.21,0.0,0.24,above avg,0,0,none,none,,0.0,0,0,1.0,14.40267897,
+1,QB1-a,,Josh Allen,QB,BUF,CHI,-3.0,7.54,21.55,30.98,23.95,22.73,20.12,1.0,0.4,0.0,0.34,above avg,0,0,none,none,,0.0,0,0,1.0,21.48932475,32.54
+2,QB1-a,,Brock Purdy,QB,SF,LAC,-9.5,9.82,21.51,31.22,22.8,22.83,23.72,0.96,0.2,0.0,0.24,avg or below,0,0,none,none,,0.0,0,0,1.0,22.99037122,22.58
+3,QB1-b,,Joe Burrow,QB,CIN,CAR,-3.5,10.15,19.24,30.21,22.89,22.79,14.81,0.97,0.21,0.0,0.47,avg or below,0,0,none,Limited Participation in Practice,ribs,0.0,0,0,1.0,21.87692635,16.18
+4,QB1-b,,Jordan Love,QB,GB,MIA,-13.5,7.94,19.15,28.92,16.84,19.81,20.55,1.0,0.05,0.0,0.55,avg or below,0,0,none,none,,0.0,0,0,1.0,20.28337335,27.3
+5,QB1-b,,Caleb Williams,QB,CHI,BUF,3.0,7.59,18.51,29.29,20.18,18.8,21.11,1.0,0.15,0.0,0.2,avg or below,0,0,none,none,,0.0,0,0,1.0,16.79500353,32.54
+6,QB1-b,,Bo Nix,QB,DEN,LV,-6.5,6.6,17.69,26.82,17.22,14.1,13.19,0.95,0.14,0.0,0.22,avg or below,0,0,none,none,,0.0,0,0,1.0,18.91160791,21.04
+7,QB1-b,,Matthew Stafford,QB,LA,DAL,-4.5,7.29,17.54,28.48,16.64,13.96,6.29,1.0,0.07,0.0,0.45,avg or below,0,0,none,Full Participation in Practice,elbow,0.0,0,0,1.0,15.62740809,15.0
+8,QB1-b,,Bryce Young,QB,CAR,CIN,3.5,7.72,17.48,29.43,16.69,18.4,22.85,1.0,0.03,0.0,0.62,avg or below,0,0,none,Full Participation in Practice,foot,0.0,0,0,1.0,16.9941757,30.5
+9,QB1-b,,Baker Mayfield,QB,TB,NO,-6.5,4.83,17.39,27.55,17.15,13.25,20.84,1.0,0.12,0.0,0.33,avg or below,0,1,none,none,,0.0,0,0,1.0,17.96026153,3.88
+10,QB1-b,,Cam Ward,QB,TEN,IND,-1.5,4.99,17.21,27.46,17.89,16.46,24.02,1.0,0.25,0.0,0.37,avg or below,0,0,none,none,,0.0,0,0,1.0,18.09331345,18.76
+11,QB1-b,,Kirk Cousins,QB,MIN,DET,-3.5,7.59,16.77,26.74,19.33,16.47,11.82,1.0,0.18,0.0,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,14.3554673,18.78
+12,QB1-b,,Sam Darnold,QB,SEA,PHI,-11.5,4.72,16.61,26.81,14.19,14.3,16.0,0.93,0.04,0.0,0.0,avg or below,0,0,none,none,,0.0,0,0,1.0,15.11528049,16.74
+13,QB2-a,,Geno Smith,QB,NYJ,ARI,-4.5,5.53,16.45,26.65,14.87,14.06,15.47,1.0,0.07,0.0,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,17.01556461,12.34
+14,QB2-a,,Anthony Richardson,QB,IND,TEN,1.5,4.08,16.4,29.31,19.08,11.21,21.33,0.69,0.41,0.02,0.2,avg or below,0,1,none,none,,0.0,0,0,1.0,19.90764317,16.4
+15,QB2-a,,Jayden Daniels,QB,WAS,ATL,-5.5,4.42,16.01,25.91,16.06,15.93,10.13,0.71,0.26,0.0,0.2,avg or below,0,0,none,Full Participation in Practice,elbow,0.0,0,0,1.0,18.8902275,13.78
+16,QB2-a,,Dak Prescott,QB,DAL,LA,4.5,6.91,15.93,27.97,15.97,20.86,23.83,0.95,0.13,0.0,0.3,above avg,0,0,none,none,,0.0,0,0,1.0,16.56459664,28.04
+17,QB2-a,,Justin Herbert,QB,LAC,SF,9.5,3.83,15.22,26.77,15.18,13.07,19.99,1.0,0.35,0.0,0.19,avg or below,0,1,none,none,,0.0,0,0,1.0,14.16272273,22.44
+18,QB2-a,,C.J. Stroud,QB,HOU,JAX,-3.5,5.85,14.82,24.61,14.92,19.58,16.54,1.0,0.15,0.0,0.03,good,0,0,none,none,,0.0,0,0,1.0,15.24405419,8.9
+19,QB2-a,,Jared Goff,QB,DET,MIN,3.5,5.62,14.03,25.48,16.18,18.86,18.99,1.0,0.19,0.0,0.19,good,0,0,none,none,,0.0,0,0,1.0,14.99846172,6.58
+20,QB2-a,,Kedon Slovis,QB,ARI,NYJ,4.5,5.06,13.82,25.66,11.51,14.09,18.4,0.59,0.07,0.0,0.33,avg or below,0,1,none,none,,0.0,0,0,1.0,14.12739433,2.68
+21,QB2-a,,J.J. McCarthy,QB,NYG,CLE,-2.5,2.8,13.5,23.59,11.7,11.57,12.92,0.96,0.11,0.0,0.1,above avg,0,0,none,none,,0.0,0,0,1.0,14.09887998,8.52
+22,QB2-a,,Fernando Mendoza,QB,LV,DEN,6.5,3.35,13.4,24.44,12.48,12.26,15.42,0.93,0.21,0.0,0.24,above avg,0,0,none,none,,0.0,0,0,1.0,14.40267897,27.96
 23,QB2-a,,Patrick Mahomes,QB,KC,NE,-10.5,4.2,13.31,22.69,14.16,18.2,11.43,1.0,0.2,0.0,0.14,avg or below,0,0,none,Full Participation in Practice,knee,-0.9,0,0,1.0,18.19332618,
-24,QB2-a,,Spencer Rattler,QB,NO,TB,6.5,2.63,13.28,24.03,12.88,14.65,20.92,0.7,0.19,0.0,0.38,avg or below,0,1,none,none,,0.0,0,0,1.0,14.31605025,
-25,QB3-a,,Mason Rudolph,QB,PIT,BAL,-2.5,1.66,12.92,23.15,11.51,5.37,10.39,1.0,0.11,0.0,0.17,avg or below,0,1,none,none,,0.0,0,0,1.0,13.82555438,
-26,QB3-a,,Jacoby Brissett,QB,BAL,PIT,2.5,3.35,12.43,22.65,11.79,14.39,16.57,1.0,0.11,0.0,0.26,avg or below,0,0,none,none,,0.0,0,0,1.0,10.42979126,
-27,QB3-a,,Shedeur Sanders,QB,CLE,NYG,2.5,2.16,12.23,23.94,11.36,10.05,18.59,0.67,0.33,0.0,0.22,avg or below,0,1,none,none,,0.0,0,0,1.0,16.48499797,
-28,QB3-a,,Andy Dalton,QB,ATL,WAS,5.5,2.57,11.8,23.4,12.33,8.81,13.66,0.68,0.08,0.0,0.0,avg or below,0,1,none,none,,0.0,0,0,1.0,12.32470266,
-29,QB3-b,,Joe Milton III,QB,PHI,SEA,11.5,0.73,9.72,18.85,7.91,12.4,15.23,0.92,0.21,0.0,0.19,good,0,0,none,none,,0.0,0,0,1.0,10.85577945,
+24,QB2-a,,Spencer Rattler,QB,NO,TB,6.5,2.63,13.28,24.03,12.88,14.65,20.92,0.7,0.19,0.0,0.38,avg or below,0,1,none,none,,0.0,0,0,1.0,14.31605025,13.84
+25,QB3-a,,Mason Rudolph,QB,PIT,BAL,-2.5,1.66,12.92,23.15,11.51,5.37,10.39,1.0,0.11,0.0,0.17,avg or below,0,1,none,none,,0.0,0,0,1.0,13.82555438,16.26
+26,QB3-a,,Jacoby Brissett,QB,BAL,PIT,2.5,3.35,12.43,22.65,11.79,14.39,16.57,1.0,0.11,0.0,0.26,avg or below,0,0,none,none,,0.0,0,0,1.0,10.42979126,5.34
+27,QB3-a,,Shedeur Sanders,QB,CLE,NYG,2.5,2.16,12.23,23.94,11.36,10.05,18.59,0.67,0.33,0.0,0.22,avg or below,0,1,none,none,,0.0,0,0,1.0,16.48499797,4.52
+28,QB3-a,,Andy Dalton,QB,ATL,WAS,5.5,2.57,11.8,23.4,12.33,8.81,13.66,0.68,0.08,0.0,0.0,avg or below,0,1,none,none,,0.0,0,0,1.0,12.32470266,24.26
+29,QB3-b,,Joe Milton III,QB,PHI,SEA,11.5,0.73,9.72,18.85,7.91,12.4,15.23,0.92,0.21,0.0,0.19,good,0,0,none,none,,0.0,0,0,1.0,10.85577945,22.8
 30,QB3-c,,Tommy DeVito,QB,NE,KC,10.5,-0.94,7.78,18.82,6.82,8.1,13.05,0.98,0.16,0.0,0.0,above avg,0,1,Questionable,Limited Participation in Practice,chest,0.0,0,0,1.0,11.88998701,
-31,QB3-c,,Malik Willis,QB,MIA,GB,13.5,0.63,7.21,13.64,8.22,13.13,14.83,1.0,0.13,0.0,0.14,avg or below,0,0,none,Limited Participation in Practice,groin,-0.1,0,5,0.65,13.83518751,
-1,RB1-a,high,Christian McCaffrey,RB,SF,LAC,-9.5,8.11,22.5,34.0,24.37,21.9,19.33,0.8,0.66,0.19,0.22,avg or below,0,0,none,none,,0.0,0,0,1.0,21.42965222,
-2,RB1-b,high,Jahmyr Gibbs,RB,DET,MIN,3.5,7.74,20.39,32.07,21.23,29.41,33.94,0.69,0.79,0.17,0.22,good,0,0,none,Limited Participation in Practice,ankle,-0.7,0,1,1.0,22.92285687,
-3,RB1-c,elite,Chuba Hubbard,RB,CAR,CIN,3.5,7.71,18.45,30.15,18.14,23.35,32.28,0.83,0.86,0.14,0.21,avg or below,0,0,none,Full Participation in Practice,,0.0,0,0,1.0,21.96846693,
-4,RB1-c,high,Javonte Williams,RB,DAL,LA,4.5,6.89,18.17,26.36,19.26,17.87,22.99,0.7,0.72,0.1,0.22,above avg,0,0,none,none,,0.0,0,0,1.0,15.51384627,
-5,RB1-c,high,James Cook,RB,BUF,CHI,-3.0,6.23,18.14,28.68,19.08,19.06,19.97,0.63,0.83,0.07,0.2,above avg,0,0,none,none,,0.0,0,0,1.0,17.84869443,
+31,QB3-c,,Malik Willis,QB,MIA,GB,13.5,0.63,7.21,13.64,8.22,13.13,14.83,1.0,0.13,0.0,0.14,avg or below,0,0,none,Limited Participation in Practice,groin,-0.1,0,5,0.65,13.83518751,12.2
+1,RB1-a,high,Christian McCaffrey,RB,SF,LAC,-9.5,8.11,22.5,34.0,24.37,21.9,19.33,0.8,0.66,0.19,0.22,avg or below,0,0,none,none,,0.0,0,0,1.0,21.42965222,28.2
+2,RB1-b,high,Jahmyr Gibbs,RB,DET,MIN,3.5,7.74,20.39,32.07,21.23,29.41,33.94,0.69,0.79,0.17,0.22,good,0,0,none,Limited Participation in Practice,ankle,-0.7,0,1,1.0,22.92285687,30.2
+3,RB1-c,elite,Chuba Hubbard,RB,CAR,CIN,3.5,7.71,18.45,30.15,18.14,23.35,32.28,0.83,0.86,0.14,0.21,avg or below,0,0,none,Full Participation in Practice,,0.0,0,0,1.0,21.96846693,26.0
+4,RB1-c,high,Javonte Williams,RB,DAL,LA,4.5,6.89,18.17,26.36,19.26,17.87,22.99,0.7,0.72,0.1,0.22,above avg,0,0,none,none,,0.0,0,0,1.0,15.51384627,9.8
+5,RB1-c,high,James Cook,RB,BUF,CHI,-3.0,6.23,18.14,28.68,19.08,19.06,19.97,0.63,0.83,0.07,0.2,above avg,0,0,none,none,,0.0,0,0,1.0,17.84869443,11.5
 6,RB1-c,high,Kenneth Walker III,RB,KC,NE,-10.5,7.03,17.78,29.11,19.22,22.59,21.1,0.69,0.85,0.11,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,22.58018947,
-7,RB1-c,high,Zach Charbonnet,RB,SEA,PHI,-11.5,4.63,17.52,25.86,19.66,13.05,17.5,0.63,0.61,0.13,0.24,avg or below,0,1,Questionable,Limited Participation in Practice,knee,-0.8,0,0,1.0,19.7656884,
-8,RB1-c,elite,Jonathan Taylor,RB,IND,TEN,1.5,7.1,17.38,30.18,17.85,17.62,22.25,0.82,0.87,0.16,0.16,avg or below,0,0,none,none,,0.0,0,0,1.0,20.13769069,
-9,RB1-c,high,Blake Corum,RB,LA,DAL,-4.5,6.28,16.97,27.78,17.36,13.01,18.92,0.63,0.73,0.1,0.15,avg or below,0,1,none,none,,0.0,0,0,1.0,19.46424639,
-10,RB1-c,elite,Bijan Robinson,RB,ATL,WAS,5.5,6.24,16.33,29.56,17.62,19.51,18.75,0.8,0.9,0.16,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,18.87432416,
-11,RB1-c,mid,Josh Jacobs,RB,GB,MIA,-13.5,5.4,15.29,28.52,16.26,14.52,12.66,0.46,0.67,0.1,0.25,avg or below,0,0,none,Limited Participation in Practice,finger,0.0,0,0,1.0,17.712435,
-12,RB1-c,mid,Jonah Coleman,RB,DEN,LV,-6.5,5.58,14.7,26.29,16.08,15.58,14.38,0.56,0.66,0.12,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,18.25035586,
-13,RB2-a,elite,Tony Pollard,RB,TEN,IND,-1.5,4.7,14.23,25.83,14.2,15.55,16.83,0.93,0.94,0.12,0.16,avg or below,0,0,none,Full Participation in Practice,ankle,-0.7,0,0,1.0,19.95173418,
-14,RB2-a,high,Chase Brown,RB,CIN,CAR,-3.5,4.65,14.0,24.07,15.51,13.35,12.77,0.68,0.48,0.14,0.11,avg or below,0,0,none,none,,0.0,0,0,1.0,15.38752455,
-15,RB2-a,mid,Breece Hall,RB,NYJ,ARI,-4.5,4.89,13.88,24.52,14.92,12.36,11.64,0.48,0.48,0.15,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,13.80608259,
-16,RB2-a,high,Ashton Jeanty,RB,LV,DEN,6.5,4.28,13.73,27.24,14.9,15.68,19.09,0.7,0.6,0.21,0.17,above avg,0,0,none,none,,0.0,0,0,1.0,15.11805436,
-17,RB2-a,mid,D'Andre Swift,RB,CHI,BUF,3.0,4.04,13.37,23.62,14.26,16.53,15.09,0.47,0.46,0.11,0.2,avg or below,0,0,none,Full Participation in Practice,knee,-0.8,0,1,1.0,14.22100497,
-18,RB2-a,high,Omarion Hampton,RB,LAC,SF,9.5,3.86,13.11,22.48,14.01,10.28,13.12,0.65,0.86,0.04,0.17,avg or below,0,0,none,none,,0.0,0,0,1.0,11.61891377,
-19,RB2-a,high,Jaylen Warren,RB,PIT,BAL,-2.5,4.92,12.45,23.07,13.5,13.96,9.04,0.67,0.71,0.15,0.08,avg or below,0,0,none,none,,0.0,0,0,1.0,15.55926684,
-20,RB2-a,mid,Bhayshul Tuten,RB,JAX,HOU,3.5,4.71,12.38,20.65,12.9,15.43,15.11,0.57,0.76,0.08,0.2,above avg,0,0,none,Limited Participation in Practice,ankle,-0.7,0,0,1.0,14.70503288,
-21,RB2-a,mid,Derrick Henry,RB,BAL,PIT,2.5,4.4,11.89,23.13,12.2,15.28,12.1,0.54,0.68,0.1,0.23,avg or below,0,0,none,none,,0.0,0,0,1.0,13.3889021,
-22,RB2-a,high,Cam Skattebo,RB,NYG,CLE,-2.5,3.19,11.74,21.72,13.68,11.69,6.34,0.62,0.72,0.1,0.13,above avg,0,0,none,none,,0.0,0,0,1.0,9.88685904,
-23,RB2-a,mid,Woody Marks,RB,HOU,JAX,-3.5,2.84,11.68,18.26,14.13,8.63,8.37,0.49,0.49,0.12,0.18,good,0,0,none,none,,0.0,0,0,1.0,9.1139429,
-24,RB2-a,mid,Kyle Monangai,RB,CHI,BUF,3.0,3.96,11.55,22.01,13.25,12.62,14.08,0.52,0.63,0.06,0.2,avg or below,0,0,none,none,,0.0,0,0,1.0,9.60893244,
-25,RB3-a,mid,Jacory Croskey-Merritt,RB,WAS,ATL,-5.5,3.52,11.11,20.83,12.18,11.4,13.83,0.51,0.7,0.07,0.17,avg or below,0,0,none,none,,0.0,0,0,1.0,13.61514224,
-26,RB3-a,low,Emanuel Wilson,RB,SEA,PHI,-11.5,3.3,10.73,18.71,10.51,10.36,13.47,0.36,0.46,0.05,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,7.60428998,
-27,RB3-a,low,RJ Harvey,RB,DEN,LV,-6.5,3.81,10.45,21.61,12.99,12.51,15.49,0.29,0.13,0.16,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,12.07029984,
-28,RB3-a,low,Kyren Williams,RB,LA,DAL,-4.5,4.27,9.99,18.48,12.06,14.37,6.78,0.59,0.27,0.1,0.18,avg or below,0,0,none,Full Participation in Practice,toe,-0.6,0,0,1.0,14.34413896,
-29,RB3-a,low,Aaron Jones,RB,MIN,DET,-3.5,3.67,9.75,19.6,10.74,11.32,13.24,0.45,0.42,0.1,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,10.3565,
-30,RB3-a,mid,Braelon Allen,RB,NYJ,ARI,-4.5,3.9,9.69,21.14,11.06,10.52,8.61,0.51,0.53,0.08,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,11.01333292,
-31,RB3-a,mid,Tyler Allgeier,RB,ARI,NYJ,4.5,3.82,9.35,20.05,9.43,10.22,14.87,0.7,0.65,0.04,0.17,avg or below,0,1,none,none,,0.0,0,0,1.0,11.57986275,
-32,RB3-a,low,Dylan Sampson,RB,CLE,NYG,2.5,1.11,9.28,16.36,8.46,8.93,10.55,0.46,0.22,0.15,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,11.55390163,
+7,RB1-c,high,Zach Charbonnet,RB,SEA,PHI,-11.5,4.63,17.52,25.86,19.66,13.05,17.5,0.63,0.61,0.13,0.24,avg or below,0,1,Questionable,Limited Participation in Practice,knee,-0.8,0,0,1.0,19.7656884,7.7
+8,RB1-c,elite,Jonathan Taylor,RB,IND,TEN,1.5,7.1,17.38,30.18,17.85,17.62,22.25,0.82,0.87,0.16,0.16,avg or below,0,0,none,none,,0.0,0,0,1.0,20.13769069,9.6
+9,RB1-c,high,Blake Corum,RB,LA,DAL,-4.5,6.28,16.97,27.78,17.36,13.01,18.92,0.63,0.73,0.1,0.15,avg or below,0,1,none,none,,0.0,0,0,1.0,19.46424639,23.4
+10,RB1-c,elite,Bijan Robinson,RB,ATL,WAS,5.5,6.24,16.33,29.56,17.62,19.51,18.75,0.8,0.9,0.16,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,18.87432416,11.5
+11,RB1-c,mid,Josh Jacobs,RB,GB,MIA,-13.5,5.4,15.29,28.52,16.26,14.52,12.66,0.46,0.67,0.1,0.25,avg or below,0,0,none,Limited Participation in Practice,finger,0.0,0,0,1.0,17.712435,17.5
+12,RB1-c,mid,Jonah Coleman,RB,DEN,LV,-6.5,5.58,14.7,26.29,16.08,15.58,14.38,0.56,0.66,0.12,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,18.25035586,18.2
+13,RB2-a,elite,Tony Pollard,RB,TEN,IND,-1.5,4.7,14.23,25.83,14.2,15.55,16.83,0.93,0.94,0.12,0.16,avg or below,0,0,none,Full Participation in Practice,ankle,-0.7,0,0,1.0,19.95173418,17.8
+14,RB2-a,high,Chase Brown,RB,CIN,CAR,-3.5,4.65,14.0,24.07,15.51,13.35,12.77,0.68,0.48,0.14,0.11,avg or below,0,0,none,none,,0.0,0,0,1.0,15.38752455,11.1
+15,RB2-a,mid,Breece Hall,RB,NYJ,ARI,-4.5,4.89,13.88,24.52,14.92,12.36,11.64,0.48,0.48,0.15,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,13.80608259,5.9
+16,RB2-a,high,Ashton Jeanty,RB,LV,DEN,6.5,4.28,13.73,27.24,14.9,15.68,19.09,0.7,0.6,0.21,0.17,above avg,0,0,none,none,,0.0,0,0,1.0,15.11805436,22.5
+17,RB2-a,mid,D'Andre Swift,RB,CHI,BUF,3.0,4.04,13.37,23.62,14.26,16.53,15.09,0.47,0.46,0.11,0.2,avg or below,0,0,none,Full Participation in Practice,knee,-0.8,0,1,1.0,14.22100497,16.5
+18,RB2-a,high,Omarion Hampton,RB,LAC,SF,9.5,3.86,13.11,22.48,14.01,10.28,13.12,0.65,0.86,0.04,0.17,avg or below,0,0,none,none,,0.0,0,0,1.0,11.61891377,8.6
+19,RB2-a,high,Jaylen Warren,RB,PIT,BAL,-2.5,4.92,12.45,23.07,13.5,13.96,9.04,0.67,0.71,0.15,0.08,avg or below,0,0,none,none,,0.0,0,0,1.0,15.55926684,4.9
+20,RB2-a,mid,Bhayshul Tuten,RB,JAX,HOU,3.5,4.71,12.38,20.65,12.9,15.43,15.11,0.57,0.76,0.08,0.2,above avg,0,0,none,Limited Participation in Practice,ankle,-0.7,0,0,1.0,14.70503288,13.9
+21,RB2-a,mid,Derrick Henry,RB,BAL,PIT,2.5,4.4,11.89,23.13,12.2,15.28,12.1,0.54,0.68,0.1,0.23,avg or below,0,0,none,none,,0.0,0,0,1.0,13.3889021,13.4
+22,RB2-a,high,Cam Skattebo,RB,NYG,CLE,-2.5,3.19,11.74,21.72,13.68,11.69,6.34,0.62,0.72,0.1,0.13,above avg,0,0,none,none,,0.0,0,0,1.0,9.88685904,19.2
+23,RB2-a,mid,Woody Marks,RB,HOU,JAX,-3.5,2.84,11.68,18.26,14.13,8.63,8.37,0.49,0.49,0.12,0.18,good,0,0,none,none,,0.0,0,0,1.0,9.1139429,4.6
+24,RB2-a,mid,Kyle Monangai,RB,CHI,BUF,3.0,3.96,11.55,22.01,13.25,12.62,14.08,0.52,0.63,0.06,0.2,avg or below,0,0,none,none,,0.0,0,0,1.0,9.60893244,12.9
+25,RB3-a,mid,Jacory Croskey-Merritt,RB,WAS,ATL,-5.5,3.52,11.11,20.83,12.18,11.4,13.83,0.51,0.7,0.07,0.17,avg or below,0,0,none,none,,0.0,0,0,1.0,13.61514224,1.4
+26,RB3-a,low,Emanuel Wilson,RB,SEA,PHI,-11.5,3.3,10.73,18.71,10.51,10.36,13.47,0.36,0.46,0.05,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,7.60428998,11.6
+27,RB3-a,low,RJ Harvey,RB,DEN,LV,-6.5,3.81,10.45,21.61,12.99,12.51,15.49,0.29,0.13,0.16,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,12.07029984,11.7
+28,RB3-a,low,Kyren Williams,RB,LA,DAL,-4.5,4.27,9.99,18.48,12.06,14.37,6.78,0.59,0.27,0.1,0.18,avg or below,0,0,none,Full Participation in Practice,toe,-0.6,0,0,1.0,14.34413896,13.9
+29,RB3-a,low,Aaron Jones,RB,MIN,DET,-3.5,3.67,9.75,19.6,10.74,11.32,13.24,0.45,0.42,0.1,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,10.3565,9.3
+30,RB3-a,mid,Braelon Allen,RB,NYJ,ARI,-4.5,3.9,9.69,21.14,11.06,10.52,8.61,0.51,0.53,0.08,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,11.01333292,20.6
+31,RB3-a,mid,Tyler Allgeier,RB,ARI,NYJ,4.5,3.82,9.35,20.05,9.43,10.22,14.87,0.7,0.65,0.04,0.17,avg or below,0,1,none,none,,0.0,0,0,1.0,11.57986275,6.4
+32,RB3-a,low,Dylan Sampson,RB,CLE,NYG,2.5,1.11,9.28,16.36,8.46,8.93,10.55,0.46,0.22,0.15,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,11.55390163,8.2
 33,RB3-a,mid,Emmett Johnson,RB,KC,NE,-10.5,3.17,9.27,21.17,10.26,11.25,13.64,0.52,0.63,0.11,0.13,avg or below,0,0,none,none,,0.0,0,0,1.0,6.09628845,
-34,RB3-a,mid,Travis Etienne,RB,NO,TB,6.5,2.23,8.97,21.02,9.98,10.64,13.62,0.46,0.63,0.09,0.18,avg or below,0,0,none,none,,0.0,0,0,1.0,12.66427237,
-35,RB3-a,low,Jawhar Jordan,RB,HOU,JAX,-3.5,1.12,8.79,15.12,6.19,9.3,8.25,0.36,0.41,0.05,0.14,good,0,0,none,none,,0.0,0,0,1.0,7.45635123,
-36,RB3-a,low,Saquon Barkley,RB,PHI,SEA,11.5,1.45,8.46,19.04,9.92,9.35,11.19,0.38,0.68,0.03,0.12,good,0,0,none,none,,0.0,0,0,1.0,8.34991639,
-37,RB4-a,low,Jordan Mason,RB,MIN,DET,-3.5,2.51,8.42,17.7,9.63,8.17,12.13,0.45,0.54,0.04,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,9.00330128,
-38,RB4-a,low,Samaje Perine,RB,CIN,CAR,-3.5,2.31,8.1,17.31,9.38,6.75,5.32,0.38,0.43,0.01,0.23,avg or below,0,0,Questionable,Did Not Participate In Practice,hip,0.0,0,0,1.0,8.72488503,
+34,RB3-a,mid,Travis Etienne,RB,NO,TB,6.5,2.23,8.97,21.02,9.98,10.64,13.62,0.46,0.63,0.09,0.18,avg or below,0,0,none,none,,0.0,0,0,1.0,12.66427237,14.4
+35,RB3-a,low,Jawhar Jordan,RB,HOU,JAX,-3.5,1.12,8.79,15.12,6.19,9.3,8.25,0.36,0.41,0.05,0.14,good,0,0,none,none,,0.0,0,0,1.0,7.45635123,2.0
+36,RB3-a,low,Saquon Barkley,RB,PHI,SEA,11.5,1.45,8.46,19.04,9.92,9.35,11.19,0.38,0.68,0.03,0.12,good,0,0,none,none,,0.0,0,0,1.0,8.34991639,7.6
+37,RB4-a,low,Jordan Mason,RB,MIN,DET,-3.5,2.51,8.42,17.7,9.63,8.17,12.13,0.45,0.54,0.04,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,9.00330128,3.8
+38,RB4-a,low,Samaje Perine,RB,CIN,CAR,-3.5,2.31,8.1,17.31,9.38,6.75,5.32,0.38,0.43,0.01,0.23,avg or below,0,0,Questionable,Did Not Participate In Practice,hip,0.0,0,0,1.0,8.72488503,3.6
 39,RB4-a,high,Ollie Gordon II,RB,MIA,GB,13.5,1.91,7.36,19.5,7.89,11.61,12.39,0.63,0.66,0.13,0.15,avg or below,0,0,Questionable,Limited Participation in Practice,ankle,-0.7,0,1,1.0,0.0,
 40,RB4-a,high,Rhamondre Stevenson,RB,NE,KC,10.5,1.77,7.22,19.05,7.62,13.87,21.26,0.78,0.68,0.2,0.13,above avg,0,1,none,Full Participation in Practice,knee,-0.8,0,0,1.0,13.56574302,
-1,WR1-a,elite,Ja'Marr Chase,WR,CIN,CAR,-3.5,5.57,18.28,31.49,19.55,19.12,15.92,0.86,0.0,0.36,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,21.5285148,
-2,WR1-a,elite,Jaxon Smith-Njigba,WR,SEA,PHI,-11.5,5.52,17.06,30.9,18.43,25.94,25.85,0.78,0.0,0.35,0.12,avg or below,0,0,none,Full Participation in Practice,,0.0,0,0,1.0,21.07192614,
-3,WR1-a,elite,CeeDee Lamb,WR,DAL,LA,4.5,4.92,16.44,29.44,18.15,22.58,23.91,0.84,0.0,0.35,0.17,above avg,0,0,none,none,,0.0,0,0,1.0,20.51625377,
-4,WR1-a,elite,Justin Jefferson,WR,MIN,DET,-3.5,5.76,16.25,28.73,19.43,16.41,23.96,0.9,0.0,0.44,0.11,avg or below,0,0,none,Limited Participation in Practice,,0.0,0,0,1.0,20.29289404,
-5,WR1-a,elite,Amon-Ra St. Brown,WR,DET,MIN,3.5,4.26,14.81,26.45,17.46,19.77,19.63,0.86,0.0,0.34,0.19,good,0,0,none,none,,0.0,0,0,1.0,17.5525895,
-6,WR1-a,elite,Zay Flowers,WR,BAL,PIT,2.5,3.58,14.16,26.89,15.52,16.34,19.03,0.83,0.05,0.32,0.11,avg or below,0,0,none,Full Participation in Practice,foot,0.0,0,0,1.0,13.97968194,
-7,WR1-a,elite,Tetairoa McMillan,WR,CAR,CIN,3.5,3.32,14.05,25.86,15.17,15.72,18.08,0.84,0.0,0.23,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,14.74346201,
-8,WR1-a,elite,DeVonta Smith,WR,PHI,SEA,11.5,2.78,13.6,27.03,14.24,17.14,19.2,0.79,0.0,0.3,0.06,good,0,0,none,Full Participation in Practice,glute,0.0,0,0,1.0,14.73234113,
-9,WR1-a,elite,Christian Watson,WR,GB,MIA,-13.5,4.17,13.6,26.19,14.44,18.25,17.95,0.74,0.0,0.24,0.1,avg or below,0,0,none,none,,0.0,0,0,1.0,16.62371724,
-10,WR1-a,mid,Tee Higgins,WR,CIN,CAR,-3.5,4.1,13.43,26.52,14.36,17.39,10.72,0.82,0.0,0.14,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,15.01765909,
-11,WR1-a,elite,Drake London,WR,ATL,WAS,5.5,3.83,13.02,25.27,14.47,15.75,22.15,0.91,0.0,0.35,0.12,avg or below,0,0,none,none,,0.0,0,0,1.0,14.98164129,
-12,WR1-a,elite,Malik Nabers,WR,NYG,CLE,-2.5,2.57,11.96,22.44,12.22,14.28,10.28,0.75,0.0,0.25,0.12,above avg,0,0,none,none,,0.0,0,0,1.0,13.66868694,
-13,WR2-a,high,Emeka Egbuka,WR,TB,NO,-6.5,2.54,11.83,21.8,12.89,11.07,13.53,0.86,0.0,0.2,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,11.85735634,
-14,WR2-a,elite,Ladd McConkey,WR,LAC,SF,9.5,2.74,11.71,23.68,14.72,11.33,13.7,0.78,0.0,0.27,0.13,avg or below,0,0,none,none,,0.0,0,0,1.0,12.79037681,
-15,WR2-a,elite,Carnell Tate,WR,TEN,IND,-1.5,2.59,11.47,23.18,12.09,15.19,25.65,0.83,0.0,0.3,0.07,avg or below,0,1,none,none,,0.0,0,0,1.0,16.84489945,
-16,WR2-a,elite,Garrett Wilson,WR,NYJ,ARI,-4.5,3.4,11.46,21.86,11.71,13.1,9.19,0.86,0.0,0.24,0.11,avg or below,0,0,none,none,,0.0,0,0,1.0,13.26203226,
-17,WR2-a,elite,Chris Olave,WR,NO,TB,6.5,2.79,11.39,24.97,12.52,16.62,16.73,0.86,0.0,0.31,0.08,avg or below,0,0,none,none,,0.0,0,0,1.0,14.66404811,
-18,WR2-a,elite,Rome Odunze,WR,CHI,BUF,3.0,2.36,11.24,23.88,13.01,12.63,22.02,0.86,0.0,0.23,0.14,avg or below,0,1,none,none,,0.0,0,0,1.0,12.81097068,
-19,WR2-a,high,Pat Bryant,WR,DEN,LV,-6.5,3.39,10.89,20.78,12.96,12.37,19.2,0.66,0.0,0.21,0.18,avg or below,0,1,none,none,,0.0,0,0,1.0,11.69547579,
-20,WR2-a,high,Nico Collins,WR,HOU,JAX,-3.5,2.83,10.87,21.0,11.83,15.16,12.21,0.88,0.0,0.19,0.14,good,0,0,none,none,,0.0,0,0,1.0,12.69135582,
-21,WR2-a,elite,George Pickens,WR,DAL,LA,4.5,2.81,10.83,23.2,12.96,15.72,13.66,0.75,0.01,0.27,0.13,above avg,0,0,none,none,,0.0,0,0,1.0,14.08683301,
-22,WR2-a,mid,Jaylen Waddle,WR,DEN,LV,-6.5,3.04,10.83,20.46,12.06,9.36,10.14,0.59,0.01,0.16,0.11,avg or below,0,0,none,Full Participation in Practice,ankle,0.0,0,0,1.0,9.2387939,
-23,WR2-a,high,Matthew Golden,WR,GB,MIA,-13.5,3.33,10.76,24.0,10.8,17.83,18.37,0.8,0.0,0.21,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,18.01763531,
-24,WR2-a,high,Luther Burden III,WR,CHI,BUF,3.0,2.48,10.38,22.3,12.62,13.05,10.18,0.7,0.02,0.19,0.16,avg or below,0,0,none,none,,0.0,0,0,1.0,12.35967397,
-25,WR3-a,elite,Khalil Shakir,WR,BUF,CHI,-3.0,2.01,10.37,20.68,13.6,11.28,16.39,0.71,0.02,0.27,0.15,above avg,0,1,none,none,,0.0,0,0,1.0,11.51564844,
-26,WR3-a,elite,Omar Cooper Jr.,WR,NYJ,ARI,-4.5,3.32,10.13,19.87,10.44,13.5,13.23,0.76,0.0,0.23,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,8.7985844,
-27,WR3-a,elite,Jameson Williams,WR,DET,MIN,3.5,2.09,10.08,22.03,12.2,14.07,17.13,0.85,0.04,0.22,0.17,good,0,0,none,none,,0.0,0,0,1.0,12.23190771,
-28,WR3-a,elite,Jakobi Meyers,WR,JAX,HOU,3.5,3.57,9.74,21.15,12.61,11.35,17.46,0.86,0.0,0.38,0.23,above avg,0,1,none,none,,0.0,0,0,1.0,9.27929679,
-29,WR3-a,high,Stefon Diggs,WR,WAS,ATL,-5.5,2.84,9.66,21.02,10.25,12.29,9.1,0.67,0.0,0.24,0.12,avg or below,0,0,none,Did Not Participate In Practice,,0.0,0,0,1.0,11.17937563,
-30,WR3-a,mid,Mike Evans,WR,SF,LAC,-9.5,3.13,9.45,21.49,11.29,13.0,6.0,0.67,0.0,0.17,0.19,avg or below,0,0,Questionable,Limited Participation in Practice,achilles,0.0,0,0,1.0,14.38955692,
-31,WR3-a,elite,Parker Washington,WR,JAX,HOU,3.5,2.82,9.13,21.79,12.03,15.61,20.4,0.76,0.0,0.3,0.18,above avg,0,1,none,Full Participation in Practice,shoulder,-1.2,0,3,1.0,13.56183982,
-32,WR3-a,mid,Jordan Addison,WR,MIN,DET,-3.5,1.99,9.12,18.82,11.5,7.78,6.83,0.69,0.01,0.12,0.08,avg or below,0,0,none,none,,0.0,0,0,1.0,9.13261563,
-33,WR3-a,elite,Jalen Coker,WR,CAR,CIN,3.5,2.28,9.01,20.29,11.08,12.02,14.59,0.82,0.0,0.22,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,12.80023309,
-34,WR3-a,high,Deebo Samuel Sr.,WR,SF,LAC,-9.5,2.39,8.79,20.44,11.37,13.9,13.22,0.54,0.14,0.22,0.17,avg or below,0,0,Questionable,Limited Participation in Practice,shoulder,-1.2,0,0,1.0,14.32405461,
-35,WR3-a,elite,DK Metcalf,WR,PIT,BAL,-2.5,2.29,8.76,22.47,11.16,9.93,11.49,0.89,0.0,0.26,0.06,avg or below,0,0,none,none,,0.0,0,0,1.0,11.46947722,
+1,WR1-a,elite,Ja'Marr Chase,WR,CIN,CAR,-3.5,5.57,18.28,31.49,19.55,19.12,15.92,0.86,0.0,0.36,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,21.5285148,27.1
+2,WR1-a,elite,Jaxon Smith-Njigba,WR,SEA,PHI,-11.5,5.52,17.06,30.9,18.43,25.94,25.85,0.78,0.0,0.35,0.12,avg or below,0,0,none,Full Participation in Practice,,0.0,0,0,1.0,21.07192614,17.5
+3,WR1-a,elite,CeeDee Lamb,WR,DAL,LA,4.5,4.92,16.44,29.44,18.15,22.58,23.91,0.84,0.0,0.35,0.17,above avg,0,0,none,none,,0.0,0,0,1.0,20.51625377,4.1
+4,WR1-a,elite,Justin Jefferson,WR,MIN,DET,-3.5,5.76,16.25,28.73,19.43,16.41,23.96,0.9,0.0,0.44,0.11,avg or below,0,0,none,Limited Participation in Practice,,0.0,0,0,1.0,20.29289404,19.4
+5,WR1-a,elite,Amon-Ra St. Brown,WR,DET,MIN,3.5,4.26,14.81,26.45,17.46,19.77,19.63,0.86,0.0,0.34,0.19,good,0,0,none,none,,0.0,0,0,1.0,17.5525895,6.4
+6,WR1-a,elite,Zay Flowers,WR,BAL,PIT,2.5,3.58,14.16,26.89,15.52,16.34,19.03,0.83,0.05,0.32,0.11,avg or below,0,0,none,Full Participation in Practice,foot,0.0,0,0,1.0,13.97968194,10.4
+7,WR1-a,elite,Tetairoa McMillan,WR,CAR,CIN,3.5,3.32,14.05,25.86,15.17,15.72,18.08,0.84,0.0,0.23,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,14.74346201,34.1
+8,WR1-a,elite,DeVonta Smith,WR,PHI,SEA,11.5,2.78,13.6,27.03,14.24,17.14,19.2,0.79,0.0,0.3,0.06,good,0,0,none,Full Participation in Practice,glute,0.0,0,0,1.0,14.73234113,19.9
+9,WR1-a,elite,Christian Watson,WR,GB,MIA,-13.5,4.17,13.6,26.19,14.44,18.25,17.95,0.74,0.0,0.24,0.1,avg or below,0,0,none,none,,0.0,0,0,1.0,16.62371724,17.6
+10,WR1-a,mid,Tee Higgins,WR,CIN,CAR,-3.5,4.1,13.43,26.52,14.36,17.39,10.72,0.82,0.0,0.14,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,15.01765909,21.6
+11,WR1-a,elite,Drake London,WR,ATL,WAS,5.5,3.83,13.02,25.27,14.47,15.75,22.15,0.91,0.0,0.35,0.12,avg or below,0,0,none,none,,0.0,0,0,1.0,14.98164129,0.0
+12,WR1-a,elite,Malik Nabers,WR,NYG,CLE,-2.5,2.57,11.96,22.44,12.22,14.28,10.28,0.75,0.0,0.25,0.12,above avg,0,0,none,none,,0.0,0,0,1.0,13.66868694,21.4
+13,WR2-a,high,Emeka Egbuka,WR,TB,NO,-6.5,2.54,11.83,21.8,12.89,11.07,13.53,0.86,0.0,0.2,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,11.85735634,4.1
+14,WR2-a,elite,Ladd McConkey,WR,LAC,SF,9.5,2.74,11.71,23.68,14.72,11.33,13.7,0.78,0.0,0.27,0.13,avg or below,0,0,none,none,,0.0,0,0,1.0,12.79037681,4.3
+15,WR2-a,elite,Carnell Tate,WR,TEN,IND,-1.5,2.59,11.47,23.18,12.09,15.19,25.65,0.83,0.0,0.3,0.07,avg or below,0,1,none,none,,0.0,0,0,1.0,16.84489945,5.1
+16,WR2-a,elite,Garrett Wilson,WR,NYJ,ARI,-4.5,3.4,11.46,21.86,11.71,13.1,9.19,0.86,0.0,0.24,0.11,avg or below,0,0,none,none,,0.0,0,0,1.0,13.26203226,17.7
+17,WR2-a,elite,Chris Olave,WR,NO,TB,6.5,2.79,11.39,24.97,12.52,16.62,16.73,0.86,0.0,0.31,0.08,avg or below,0,0,none,none,,0.0,0,0,1.0,14.66404811,19.4
+18,WR2-a,elite,Rome Odunze,WR,CHI,BUF,3.0,2.36,11.24,23.88,13.01,12.63,22.02,0.86,0.0,0.23,0.14,avg or below,0,1,none,none,,0.0,0,0,1.0,12.81097068,15.2
+19,WR2-a,high,Pat Bryant,WR,DEN,LV,-6.5,3.39,10.89,20.78,12.96,12.37,19.2,0.66,0.0,0.21,0.18,avg or below,0,1,none,none,,0.0,0,0,1.0,11.69547579,21.4
+20,WR2-a,high,Nico Collins,WR,HOU,JAX,-3.5,2.83,10.87,21.0,11.83,15.16,12.21,0.88,0.0,0.19,0.14,good,0,0,none,none,,0.0,0,0,1.0,12.69135582,8.7
+21,WR2-a,elite,George Pickens,WR,DAL,LA,4.5,2.81,10.83,23.2,12.96,15.72,13.66,0.75,0.01,0.27,0.13,above avg,0,0,none,none,,0.0,0,0,1.0,14.08683301,14.0
+22,WR2-a,mid,Jaylen Waddle,WR,DEN,LV,-6.5,3.04,10.83,20.46,12.06,9.36,10.14,0.59,0.01,0.16,0.11,avg or below,0,0,none,Full Participation in Practice,ankle,0.0,0,0,1.0,9.2387939,10.4
+23,WR2-a,high,Matthew Golden,WR,GB,MIA,-13.5,3.33,10.76,24.0,10.8,17.83,18.37,0.8,0.0,0.21,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,18.01763531,8.4
+24,WR2-a,high,Luther Burden III,WR,CHI,BUF,3.0,2.48,10.38,22.3,12.62,13.05,10.18,0.7,0.02,0.19,0.16,avg or below,0,0,none,none,,0.0,0,0,1.0,12.35967397,21.2
+25,WR3-a,elite,Khalil Shakir,WR,BUF,CHI,-3.0,2.01,10.37,20.68,13.6,11.28,16.39,0.71,0.02,0.27,0.15,above avg,0,1,none,none,,0.0,0,0,1.0,11.51564844,25.0
+26,WR3-a,elite,Omar Cooper Jr.,WR,NYJ,ARI,-4.5,3.32,10.13,19.87,10.44,13.5,13.23,0.76,0.0,0.23,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,8.7985844,2.4
+27,WR3-a,elite,Jameson Williams,WR,DET,MIN,3.5,2.09,10.08,22.03,12.2,14.07,17.13,0.85,0.04,0.22,0.17,good,0,0,none,none,,0.0,0,0,1.0,12.23190771,13.8
+28,WR3-a,elite,Jakobi Meyers,WR,JAX,HOU,3.5,3.57,9.74,21.15,12.61,11.35,17.46,0.86,0.0,0.38,0.23,above avg,0,1,none,none,,0.0,0,0,1.0,9.27929679,0.0
+29,WR3-a,high,Stefon Diggs,WR,WAS,ATL,-5.5,2.84,9.66,21.02,10.25,12.29,9.1,0.67,0.0,0.24,0.12,avg or below,0,0,none,Did Not Participate In Practice,,0.0,0,0,1.0,11.17937563,12.4
+30,WR3-a,mid,Mike Evans,WR,SF,LAC,-9.5,3.13,9.45,21.49,11.29,13.0,6.0,0.67,0.0,0.17,0.19,avg or below,0,0,Questionable,Limited Participation in Practice,achilles,0.0,0,0,1.0,14.38955692,15.6
+31,WR3-a,elite,Parker Washington,WR,JAX,HOU,3.5,2.82,9.13,21.79,12.03,15.61,20.4,0.76,0.0,0.3,0.18,above avg,0,1,none,Full Participation in Practice,shoulder,-1.2,0,3,1.0,13.56183982,8.3
+32,WR3-a,mid,Jordan Addison,WR,MIN,DET,-3.5,1.99,9.12,18.82,11.5,7.78,6.83,0.69,0.01,0.12,0.08,avg or below,0,0,none,none,,0.0,0,0,1.0,9.13261563,23.6
+33,WR3-a,elite,Jalen Coker,WR,CAR,CIN,3.5,2.28,9.01,20.29,11.08,12.02,14.59,0.82,0.0,0.22,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,12.80023309,4.8
+34,WR3-a,high,Deebo Samuel Sr.,WR,SF,LAC,-9.5,2.39,8.79,20.44,11.37,13.9,13.22,0.54,0.14,0.22,0.17,avg or below,0,0,Questionable,Limited Participation in Practice,shoulder,-1.2,0,0,1.0,14.32405461,9.5
+35,WR3-a,elite,DK Metcalf,WR,PIT,BAL,-2.5,2.29,8.76,22.47,11.16,9.93,11.49,0.89,0.0,0.26,0.06,avg or below,0,0,none,none,,0.0,0,0,1.0,11.46947722,12.7
 36,WR3-a,mid,Rashee Rice,WR,KC,NE,-10.5,1.55,8.6,18.53,9.53,10.93,6.25,0.7,0.0,0.16,0.15,avg or below,0,0,none,Full Participation in Practice,knee,-0.4,0,0,1.0,9.55295633,
-37,WR4-a,high,DJ Moore,WR,BUF,CHI,-3.0,1.46,8.57,21.19,10.39,12.09,10.56,0.7,0.02,0.24,0.18,above avg,0,0,none,Limited Participation in Practice,knee,-0.4,0,0,1.0,12.99757457,
-38,WR4-a,elite,Harrison Wallace III,WR,ARI,NYJ,4.5,2.71,8.34,18.36,10.04,9.72,13.99,0.57,0.0,0.29,0.04,avg or below,0,1,none,none,,0.0,0,0,1.0,9.28096575,
-39,WR4-a,mid,Marvin Harrison Jr.,WR,HOU,JAX,-3.5,0.81,7.83,16.77,8.2,7.14,11.39,0.66,0.0,0.14,0.14,good,0,1,none,none,,0.0,0,0,1.0,9.43129627,
-40,WR4-a,high,KC Concepcion,WR,CLE,NYG,2.5,1.67,7.72,18.69,7.92,11.21,15.12,0.8,0.02,0.22,0.09,avg or below,0,0,none,none,,0.0,0,0,1.0,12.71872234,
-41,WR4-a,elite,Konata Mumpfield,WR,LA,DAL,-4.5,2.24,7.72,18.12,10.77,5.93,8.97,0.93,0.0,0.21,0.07,avg or below,0,0,none,Full Participation in Practice,chest,0.0,0,0,1.0,10.67439331,
-42,WR4-a,high,Antonio Williams,WR,WAS,ATL,-5.5,0.97,7.48,17.16,7.87,9.18,13.89,0.8,0.0,0.18,0.07,avg or below,0,1,Questionable,Full Participation in Practice,knee,-0.4,0,2,1.0,9.37520371,
-43,WR4-a,high,Quentin Johnston,WR,LAC,SF,9.5,0.98,6.79,18.58,9.12,6.76,10.26,0.72,0.0,0.18,0.02,avg or below,0,0,none,none,,0.0,0,0,1.0,9.07309372,
-44,WR4-a,high,Caleb Douglas,WR,MIA,GB,13.5,1.05,6.71,17.66,8.21,10.7,10.08,0.7,0.0,0.2,0.12,avg or below,0,0,none,Full Participation in Practice,quadricep,0.0,0,0,1.0,10.78825192,
+37,WR4-a,high,DJ Moore,WR,BUF,CHI,-3.0,1.46,8.57,21.19,10.39,12.09,10.56,0.7,0.02,0.24,0.18,above avg,0,0,none,Limited Participation in Practice,knee,-0.4,0,0,1.0,12.99757457,29.3
+38,WR4-a,elite,Harrison Wallace III,WR,ARI,NYJ,4.5,2.71,8.34,18.36,10.04,9.72,13.99,0.57,0.0,0.29,0.04,avg or below,0,1,none,none,,0.0,0,0,1.0,9.28096575,19.4
+39,WR4-a,mid,Marvin Harrison Jr.,WR,HOU,JAX,-3.5,0.81,7.83,16.77,8.2,7.14,11.39,0.66,0.0,0.14,0.14,good,0,1,none,none,,0.0,0,0,1.0,9.43129627,15.8
+40,WR4-a,high,KC Concepcion,WR,CLE,NYG,2.5,1.67,7.72,18.69,7.92,11.21,15.12,0.8,0.02,0.22,0.09,avg or below,0,0,none,none,,0.0,0,0,1.0,12.71872234,5.6
+41,WR4-a,elite,Konata Mumpfield,WR,LA,DAL,-4.5,2.24,7.72,18.12,10.77,5.93,8.97,0.93,0.0,0.21,0.07,avg or below,0,0,none,Full Participation in Practice,chest,0.0,0,0,1.0,10.67439331,16.9
+42,WR4-a,high,Antonio Williams,WR,WAS,ATL,-5.5,0.97,7.48,17.16,7.87,9.18,13.89,0.8,0.0,0.18,0.07,avg or below,0,1,Questionable,Full Participation in Practice,knee,-0.4,0,2,1.0,9.37520371,14.6
+43,WR4-a,high,Quentin Johnston,WR,LAC,SF,9.5,0.98,6.79,18.58,9.12,6.76,10.26,0.72,0.0,0.18,0.02,avg or below,0,0,none,none,,0.0,0,0,1.0,9.07309372,12.2
+44,WR4-a,high,Caleb Douglas,WR,MIA,GB,13.5,1.05,6.71,17.66,8.21,10.7,10.08,0.7,0.0,0.2,0.12,avg or below,0,0,none,Full Participation in Practice,quadricep,0.0,0,0,1.0,10.78825192,3.6
 45,WR4-a,mid,Josh Downs,WR,KC,NE,-10.5,1.24,6.62,15.29,6.9,8.78,7.55,0.44,0.0,0.18,0.14,avg or below,0,0,none,Full Participation in Practice,hip,0.0,0,0,1.0,9.74217463,
-46,WR4-a,mid,Ryan Flournoy,WR,DAL,LA,4.5,0.89,6.53,15.87,8.4,9.36,10.45,0.71,0.0,0.13,0.24,above avg,0,0,none,none,,0.0,0,0,1.0,7.58259938,
-47,WR4-a,mid,Keenan Allen,WR,SF,LAC,-9.5,2.41,6.42,16.93,8.07,10.08,11.52,0.55,0.0,0.14,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,7.53446536,
-48,WR4-a,high,Tre Tucker,WR,LV,DEN,6.5,1.41,6.16,16.65,7.67,10.87,10.07,0.73,0.0,0.19,0.09,above avg,0,0,none,none,,0.0,0,0,1.0,7.31352169,
-49,WR5-a,mid,Ted Hurst III,WR,TB,NO,-6.5,1.05,6.06,15.31,7.05,7.93,14.76,0.72,0.0,0.16,0.18,avg or below,0,1,none,none,,0.0,0,0,1.0,9.18813279,
-50,WR5-a,high,Makai Lemon,WR,PHI,SEA,11.5,-0.38,6.05,16.69,5.82,8.07,9.84,0.89,0.0,0.18,0.05,good,0,0,none,none,,0.0,0,0,1.0,7.65883764,
-51,WR5-a,high,Devaughn Vele,WR,NO,TB,6.5,0.94,5.95,16.49,7.68,10.56,10.01,0.9,0.0,0.19,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,7.78086835,
-52,WR5-a,low,Tank Dell,WR,HOU,JAX,-3.5,-0.16,5.94,14.46,6.88,8.53,7.9,0.4,0.02,0.12,0.06,good,0,0,none,Full Participation in Practice,shoulder,-1.2,0,0,1.0,7.33910135,
+46,WR4-a,mid,Ryan Flournoy,WR,DAL,LA,4.5,0.89,6.53,15.87,8.4,9.36,10.45,0.71,0.0,0.13,0.24,above avg,0,0,none,none,,0.0,0,0,1.0,7.58259938,8.2
+47,WR4-a,mid,Keenan Allen,WR,SF,LAC,-9.5,2.41,6.42,16.93,8.07,10.08,11.52,0.55,0.0,0.14,0.07,avg or below,0,0,none,none,,0.0,0,0,1.0,7.53446536,3.3
+48,WR4-a,high,Tre Tucker,WR,LV,DEN,6.5,1.41,6.16,16.65,7.67,10.87,10.07,0.73,0.0,0.19,0.09,above avg,0,0,none,none,,0.0,0,0,1.0,7.31352169,9.5
+49,WR5-a,mid,Ted Hurst III,WR,TB,NO,-6.5,1.05,6.06,15.31,7.05,7.93,14.76,0.72,0.0,0.16,0.18,avg or below,0,1,none,none,,0.0,0,0,1.0,9.18813279,3.9
+50,WR5-a,high,Makai Lemon,WR,PHI,SEA,11.5,-0.38,6.05,16.69,5.82,8.07,9.84,0.89,0.0,0.18,0.05,good,0,0,none,none,,0.0,0,0,1.0,7.65883764,10.4
+51,WR5-a,high,Devaughn Vele,WR,NO,TB,6.5,0.94,5.95,16.49,7.68,10.56,10.01,0.9,0.0,0.19,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,7.78086835,0.0
+52,WR5-a,low,Tank Dell,WR,HOU,JAX,-3.5,-0.16,5.94,14.46,6.88,8.53,7.9,0.4,0.02,0.12,0.06,good,0,0,none,Full Participation in Practice,shoulder,-1.2,0,0,1.0,7.33910135,11.8
 53,WR5-a,mid,Tre Harris,WR,LAC,SF,9.5,0.26,5.9,16.79,7.86,7.29,6.58,0.64,0.0,0.16,0.09,avg or below,0,0,Questionable,Did Not Participate In Practice,back,-0.7,0,1,1.0,0.0,
-54,WR5-a,mid,Chris Godwin Jr.,WR,TB,NO,-6.5,0.29,5.75,14.38,6.6,6.38,6.32,0.75,0.0,0.15,0.1,avg or below,0,0,none,Full Participation in Practice,shoulder,-1.2,0,1,1.0,8.84211146,
-55,WR5-a,mid,Adonai Mitchell,WR,NYJ,ARI,-4.5,1.72,5.68,16.82,6.2,9.44,9.07,0.7,0.0,0.17,0.11,avg or below,0,0,none,Full Participation in Practice,hip,0.0,0,0,1.0,10.06306003,
-56,WR5-a,low,Elic Ayomanor,WR,TEN,IND,-1.5,0.55,5.67,14.6,6.88,6.75,9.43,0.62,0.02,0.1,0.24,avg or below,0,0,none,none,,0.0,0,0,1.0,7.4636327,
-57,WR5-a,mid,Courtland Sutton,WR,DEN,LV,-6.5,1.89,5.59,16.94,7.68,5.88,2.38,0.7,0.0,0.15,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,8.17111677,
-58,WR5-a,low,Keon Coleman,WR,BUF,CHI,-3.0,-0.12,5.51,17.48,7.92,6.64,2.38,0.69,0.0,0.09,0.13,above avg,0,0,none,none,,0.0,0,0,1.0,4.6166349,
-59,WR5-a,mid,Xavier Restrepo,WR,TEN,IND,-1.5,0.49,5.49,13.47,7.12,4.52,8.21,0.41,0.0,0.19,0.17,avg or below,0,0,none,none,,0.0,0,0,1.0,7.69831448,
+54,WR5-a,mid,Chris Godwin Jr.,WR,TB,NO,-6.5,0.29,5.75,14.38,6.6,6.38,6.32,0.75,0.0,0.15,0.1,avg or below,0,0,none,Full Participation in Practice,shoulder,-1.2,0,1,1.0,8.84211146,0.0
+55,WR5-a,mid,Adonai Mitchell,WR,NYJ,ARI,-4.5,1.72,5.68,16.82,6.2,9.44,9.07,0.7,0.0,0.17,0.11,avg or below,0,0,none,Full Participation in Practice,hip,0.0,0,0,1.0,10.06306003,6.9
+56,WR5-a,low,Elic Ayomanor,WR,TEN,IND,-1.5,0.55,5.67,14.6,6.88,6.75,9.43,0.62,0.02,0.1,0.24,avg or below,0,0,none,none,,0.0,0,0,1.0,7.4636327,19.0
+57,WR5-a,mid,Courtland Sutton,WR,DEN,LV,-6.5,1.89,5.59,16.94,7.68,5.88,2.38,0.7,0.0,0.15,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,8.17111677,3.6
+58,WR5-a,low,Keon Coleman,WR,BUF,CHI,-3.0,-0.12,5.51,17.48,7.92,6.64,2.38,0.69,0.0,0.09,0.13,above avg,0,0,none,none,,0.0,0,0,1.0,4.6166349,11.3
+59,WR5-a,mid,Xavier Restrepo,WR,TEN,IND,-1.5,0.49,5.49,13.47,7.12,4.52,8.21,0.41,0.0,0.19,0.17,avg or below,0,0,none,none,,0.0,0,0,1.0,7.69831448,14.6
 60,WR5-a,mid,Romeo Doubs,WR,NE,KC,10.5,0.23,5.4,15.0,5.55,8.93,8.02,0.35,0.0,0.18,0.18,above avg,0,0,none,none,,0.0,0,0,1.0,9.37835526,
-1,TE1-a,elite,Trey McBride,TE,ARI,NYJ,4.5,5.75,14.26,26.72,16.12,16.8,15.74,0.87,0.02,0.31,0.18,avg or below,0,0,none,none,,0.0,0,0,1.0,15.21135447,
-2,TE1-b,elite,Tyler Warren,TE,IND,TEN,1.5,4.58,12.48,23.12,16.35,9.85,7.43,0.85,0.0,0.25,0.1,avg or below,0,0,none,none,,0.0,0,0,1.0,10.1892265,
-3,TE1-b,high,George Kittle,TE,SF,LAC,-9.5,3.16,12.09,21.52,13.54,14.26,13.11,0.89,0.0,0.18,0.23,avg or below,0,0,none,none,,0.0,0,0,1.0,14.08793544,
+1,TE1-a,elite,Trey McBride,TE,ARI,NYJ,4.5,5.75,14.26,26.72,16.12,16.8,15.74,0.87,0.02,0.31,0.18,avg or below,0,0,none,none,,0.0,0,0,1.0,15.21135447,13.1
+2,TE1-b,elite,Tyler Warren,TE,IND,TEN,1.5,4.58,12.48,23.12,16.35,9.85,7.43,0.85,0.0,0.25,0.1,avg or below,0,0,none,none,,0.0,0,0,1.0,10.1892265,12.5
+3,TE1-b,high,George Kittle,TE,SF,LAC,-9.5,3.16,12.09,21.52,13.54,14.26,13.11,0.89,0.0,0.18,0.23,avg or below,0,0,none,none,,0.0,0,0,1.0,14.08793544,13.8
 4,TE1-b,elite,Travis Kelce,TE,KC,NE,-10.5,3.06,11.33,22.69,12.42,13.09,13.46,0.86,0.0,0.25,0.12,avg or below,0,0,none,none,,0.0,0,0,1.0,11.57852897,
-5,TE1-b,high,T.J. Hockenson,TE,MIN,DET,-3.5,3.56,11.17,20.65,12.28,11.35,12.64,0.72,0.0,0.18,0.19,avg or below,0,0,Questionable,Limited Participation in Practice,chest,0.0,0,0,1.0,11.65952935,
-6,TE1-b,elite,Harold Fannin Jr.,TE,CLE,NYG,2.5,3.44,11.0,22.0,13.04,12.07,12.84,0.84,0.02,0.28,0.07,avg or below,0,0,none,Full Participation in Practice,groin,-0.1,0,0,1.0,11.87319068,
-7,TE1-b,high,Cade Otton,TE,TB,NO,-6.5,2.15,10.59,20.49,11.62,7.35,14.17,0.88,0.0,0.18,0.17,avg or below,0,1,none,Full Participation in Practice,thumb,0.0,0,0,1.0,9.22250427,
-8,TE1-b,high,Brock Bowers,TE,LV,DEN,6.5,3.41,10.44,21.4,11.14,17.59,16.05,0.57,0.04,0.2,0.15,above avg,0,0,none,Limited Participation in Practice,ankle,0.0,0,0,1.0,13.39139237,
-9,TE1-b,elite,Isaiah Likely,TE,NYG,CLE,-2.5,2.48,9.73,20.3,11.2,15.64,14.17,0.8,0.0,0.27,0.16,above avg,0,0,none,Full Participation in Practice,calf,-1.0,0,0,1.0,12.45673628,
-10,TE1-b,mid,Tommy Tremble,TE,CAR,CIN,3.5,1.68,9.26,18.78,10.16,7.98,12.38,0.83,0.0,0.15,0.22,avg or below,0,1,none,none,,0.0,0,0,1.0,8.96622332,
-11,TE1-b,high,Kyle Pitts,TE,ATL,WAS,5.5,2.97,8.88,17.99,11.17,7.47,6.31,0.79,0.0,0.19,0.17,avg or below,0,0,none,Limited Participation in Practice,foot,0.0,0,0,1.0,7.7570499,
-12,TE1-b,high,Tyler Higbee,TE,LA,DAL,-4.5,3.14,8.83,19.07,10.68,6.98,5.0,0.66,0.0,0.18,0.1,avg or below,0,0,none,Did Not Participate In Practice,,0.0,0,0,1.0,8.33656833,
-13,TE2-a,mid,Pat Freiermuth,TE,PIT,BAL,-2.5,2.21,8.57,17.73,10.0,9.43,7.73,0.76,0.0,0.15,0.2,avg or below,0,0,none,none,,0.0,0,0,1.0,7.64242249,
-14,TE2-a,high,AJ Barner,TE,SEA,PHI,-11.5,2.02,8.54,17.62,10.32,7.07,8.32,0.88,0.03,0.18,0.28,avg or below,0,0,none,none,,0.0,0,0,1.0,8.24239128,
-15,TE2-a,mid,Mason Taylor,TE,NYJ,ARI,-4.5,2.28,7.98,16.62,9.2,7.46,7.12,0.75,0.0,0.13,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,7.16660318,
-16,TE2-a,mid,Dalton Kincaid,TE,BUF,CHI,-3.0,1.47,7.64,17.63,10.34,9.82,9.12,0.54,0.0,0.17,0.18,above avg,0,0,none,none,,0.0,0,0,1.0,7.77627933,
-17,TE2-a,high,Sam LaPorta,TE,DET,MIN,3.5,1.32,7.37,18.76,8.58,10.03,8.64,0.89,0.0,0.17,0.2,good,0,0,none,none,,0.0,0,0,1.0,9.54912041,
-18,TE2-a,mid,Colby Parkinson,TE,LA,DAL,-4.5,2.4,7.34,16.64,9.1,5.07,5.42,0.75,0.0,0.15,0.24,avg or below,0,0,none,none,,0.0,0,0,1.0,8.18879401,
-19,TE2-a,elite,Chig Okonkwo,TE,WAS,ATL,-5.5,2.73,7.17,17.45,8.99,6.92,4.78,0.71,0.0,0.27,0.03,avg or below,0,0,none,none,,0.0,0,0,1.0,9.23169933,
-20,TE2-a,mid,Gunnar Helm,TE,TEN,IND,-1.5,0.88,7.05,15.77,8.29,5.54,6.34,0.88,0.0,0.13,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,6.35357282,
-21,TE2-a,high,Michael Mayer,TE,LV,DEN,6.5,2.12,6.89,17.98,8.04,8.54,8.77,0.73,0.0,0.2,0.06,above avg,0,0,none,none,,0.0,0,0,1.0,5.96090465,
-22,TE2-a,mid,Greg Dulcich,TE,MIA,GB,13.5,0.9,6.37,13.94,7.33,7.12,10.07,0.62,0.0,0.14,0.17,avg or below,0,0,none,Full Participation in Practice,ankle,0.0,0,0,1.0,6.84780848,
+5,TE1-b,high,T.J. Hockenson,TE,MIN,DET,-3.5,3.56,11.17,20.65,12.28,11.35,12.64,0.72,0.0,0.18,0.19,avg or below,0,0,Questionable,Limited Participation in Practice,chest,0.0,0,0,1.0,11.65952935,15.2
+6,TE1-b,elite,Harold Fannin Jr.,TE,CLE,NYG,2.5,3.44,11.0,22.0,13.04,12.07,12.84,0.84,0.02,0.28,0.07,avg or below,0,0,none,Full Participation in Practice,groin,-0.1,0,0,1.0,11.87319068,18.4
+7,TE1-b,high,Cade Otton,TE,TB,NO,-6.5,2.15,10.59,20.49,11.62,7.35,14.17,0.88,0.0,0.18,0.17,avg or below,0,1,none,Full Participation in Practice,thumb,0.0,0,0,1.0,9.22250427,5.2
+8,TE1-b,high,Brock Bowers,TE,LV,DEN,6.5,3.41,10.44,21.4,11.14,17.59,16.05,0.57,0.04,0.2,0.15,above avg,0,0,none,Limited Participation in Practice,ankle,0.0,0,0,1.0,13.39139237,20.0
+9,TE1-b,elite,Isaiah Likely,TE,NYG,CLE,-2.5,2.48,9.73,20.3,11.2,15.64,14.17,0.8,0.0,0.27,0.16,above avg,0,0,none,Full Participation in Practice,calf,-1.0,0,0,1.0,12.45673628,4.0
+10,TE1-b,mid,Tommy Tremble,TE,CAR,CIN,3.5,1.68,9.26,18.78,10.16,7.98,12.38,0.83,0.0,0.15,0.22,avg or below,0,1,none,none,,0.0,0,0,1.0,8.96622332,17.0
+11,TE1-b,high,Kyle Pitts,TE,ATL,WAS,5.5,2.97,8.88,17.99,11.17,7.47,6.31,0.79,0.0,0.19,0.17,avg or below,0,0,none,Limited Participation in Practice,foot,0.0,0,0,1.0,7.7570499,17.7
+12,TE1-b,high,Tyler Higbee,TE,LA,DAL,-4.5,3.14,8.83,19.07,10.68,6.98,5.0,0.66,0.0,0.18,0.1,avg or below,0,0,none,Did Not Participate In Practice,,0.0,0,0,1.0,8.33656833,1.4
+13,TE2-a,mid,Pat Freiermuth,TE,PIT,BAL,-2.5,2.21,8.57,17.73,10.0,9.43,7.73,0.76,0.0,0.15,0.2,avg or below,0,0,none,none,,0.0,0,0,1.0,7.64242249,9.4
+14,TE2-a,high,AJ Barner,TE,SEA,PHI,-11.5,2.02,8.54,17.62,10.32,7.07,8.32,0.88,0.03,0.18,0.28,avg or below,0,0,none,none,,0.0,0,0,1.0,8.24239128,8.0
+15,TE2-a,mid,Mason Taylor,TE,NYJ,ARI,-4.5,2.28,7.98,16.62,9.2,7.46,7.12,0.75,0.0,0.13,0.15,avg or below,0,0,none,none,,0.0,0,0,1.0,7.16660318,13.7
+16,TE2-a,mid,Dalton Kincaid,TE,BUF,CHI,-3.0,1.47,7.64,17.63,10.34,9.82,9.12,0.54,0.0,0.17,0.18,above avg,0,0,none,none,,0.0,0,0,1.0,7.77627933,1.6
+17,TE2-a,high,Sam LaPorta,TE,DET,MIN,3.5,1.32,7.37,18.76,8.58,10.03,8.64,0.89,0.0,0.17,0.2,good,0,0,none,none,,0.0,0,0,1.0,9.54912041,6.3
+18,TE2-a,mid,Colby Parkinson,TE,LA,DAL,-4.5,2.4,7.34,16.64,9.1,5.07,5.42,0.75,0.0,0.15,0.24,avg or below,0,0,none,none,,0.0,0,0,1.0,8.18879401,15.1
+19,TE2-a,elite,Chig Okonkwo,TE,WAS,ATL,-5.5,2.73,7.17,17.45,8.99,6.92,4.78,0.71,0.0,0.27,0.03,avg or below,0,0,none,none,,0.0,0,0,1.0,9.23169933,1.9
+20,TE2-a,mid,Gunnar Helm,TE,TEN,IND,-1.5,0.88,7.05,15.77,8.29,5.54,6.34,0.88,0.0,0.13,0.14,avg or below,0,0,none,none,,0.0,0,0,1.0,6.35357282,15.6
+21,TE2-a,high,Michael Mayer,TE,LV,DEN,6.5,2.12,6.89,17.98,8.04,8.54,8.77,0.73,0.0,0.2,0.06,above avg,0,0,none,none,,0.0,0,0,1.0,5.96090465,3.8
+22,TE2-a,mid,Greg Dulcich,TE,MIA,GB,13.5,0.9,6.37,13.94,7.33,7.12,10.07,0.62,0.0,0.14,0.17,avg or below,0,0,none,Full Participation in Practice,ankle,0.0,0,0,1.0,6.84780848,5.2
 23,TE2-a,mid,Hunter Henry,TE,NE,KC,10.5,1.01,6.15,15.9,5.97,8.59,9.05,0.68,0.0,0.17,0.15,above avg,0,0,none,none,,0.0,0,0,1.0,6.94925753,
-24,TE2-a,low,Juwan Johnson,TE,NO,TB,6.5,0.33,5.51,15.55,7.06,8.17,6.38,0.44,0.0,0.14,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,6.67660748,
+24,TE2-a,low,Juwan Johnson,TE,NO,TB,6.5,0.33,5.51,15.55,7.06,8.17,6.38,0.44,0.0,0.14,0.19,avg or below,0,0,none,none,,0.0,0,0,1.0,6.67660748,11.5

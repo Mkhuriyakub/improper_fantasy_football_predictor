@@ -1,0 +1,13 @@
+home_team,wind,temp,precip,extreme,source
+PHI,7.0,58,92,0,"nflweather.com week page 2026-12-21 (Mon): Thu 12/24 8:15pm HOU@PHI, 58F definite rain 92%, 7 mph SW; rain not yet forecast as heavy, under the extreme bar; recheck Wed/Thu"
+CHI,14.0,30,0,0,"nflweather.com week page 2026-12-21 (Mon): Fri 12/25 1pm GB@CHI, 30F partly cloudy, 14 mph SW"
+DEN,3.0,50,0,0,"nflweather.com week page 2026-12-21 (Mon): Fri 12/25 4:30pm BUF@DEN, 50F partly cloudy, 3 mph"
+SEA,5.0,45,10,0,"nflweather.com week page 2026-12-21 (Mon): Fri 12/25 8:15pm LA@SEA, 45F likely rain 10%, 5 mph S"
+BAL,,,,0,"nflweather.com week page 2026-12-21 (Mon): Sun 12/27 1pm CLE@BAL, forecast coming soon"
+MIA,,,,0,"nflweather.com week page 2026-12-21 (Mon): Sun 12/27 1pm LAC@MIA, forecast coming soon"
+NYJ,,,,0,"nflweather.com week page 2026-12-21 (Mon): Sun 12/27 1pm NE@NYJ, forecast coming soon"
+PIT,,,,0,"nflweather.com week page 2026-12-21 (Mon): Sun 12/27 1pm CAR@PIT, forecast coming soon"
+KC,,,,0,"nflweather.com week page 2026-12-21 (Mon): Sun 12/27 4:25pm SF@KC, forecast coming soon"
+ATL,,,,0,"retractable roof (schedule roof blank; wind zeroed by features.py); nflweather.com 2026-12-21: Sat 12/26 TB@ATL, forecast coming soon"
+IND,,,,0,"retractable roof (schedule roof blank; wind zeroed by features.py); nflweather.com 2026-12-21: Sat 12/26 4:30pm CIN@IND, forecast coming soon"
+DAL,,,,0,"retractable roof (schedule roof blank; wind zeroed by features.py); nflweather.com 2026-12-21: Sun 12/27 8:20pm JAX@DAL, forecast coming soon"
