@@ -549,6 +549,31 @@ Waller, Abdullah and McCord (job open, Willis on IR) at 0 before any
 designation. `run_daily.sh` now pulls the file and fills the `espn` column
 on the board each evening, so the Monday grading compares directly.
 
+**Live head-to-head vs ESPN, weeks 15+** (the clean test: nothing in the model
+was tuned on these weeks; board players with actuals and an ESPN projection
+> 0; the board as last written before each player's game):
+
+| Week | n | our median | our mean | ESPN | season avg | closer than ESPN | P(ours better) |
+|---|---|---|---|---|---|---|---|
+| 15 | 153 | 5.92 | 5.89 | 5.90 | 6.05 | 46% | 0.45 |
+| 15+ pooled | 153 | 5.92 | 5.89 | 5.90 | 6.05 | 46% | 0.45 |
+
+Week 15 by position: QB 6.70 vs 7.00, TE 4.75 vs 4.89, WR 6.40 vs 6.53 (all
+ours), RB 5.30 vs 4.71 (ESPN). Biggest disagreements where ESPN was right:
+Stevenson 7.2 vs 13.6 (scored 16.4), Walker 17.8 vs 22.6 (24.8), Evans 9.4
+vs 14.4 (15.6), Willis 7.2 vs 13.8 (12.2); where we were right: Golden 10.8
+vs 18.0 (8.4), Tate 11.5 vs 16.8 (5.1), Mahomes 13.3 vs 18.2 (6.5),
+Concepcion 7.7 vs 12.7 (5.6). The Stevenson miss was traced: NE's implied
+total at KC was 13.5, below 99% of training rows, and the share × implied
+total inputs extrapolated (they cost him 2.1 points; the plain touch-share
+coefficient goes negative in their presence). Clipping the total to the
+training range (15–30, 16–29, 17–28) was tested on 2024 wf, 2025 wf and 2026
+live incl. week 15 (`notebooks/share_x_total_clip_experiment.py`): every
+variant is slightly worse everywhere (≤ 0.02), and backs with implied totals
+under 16 are not systematically under-projected with the current inputs
+(bias −0.3 / −1.1 / −0.6, n = 17 / 35 / 15), so nothing changed; one miss,
+not a flaw.
+
 ## Tested and rejected: these don't improve weekly projections
 
 - Team-level line metrics (adjusted line yards, stuff rate, sack rate,
