@@ -556,7 +556,8 @@ was tuned on these weeks; board players with actuals and an ESPN projection
 | Week | n | our median | our mean | ESPN | season avg | closer than ESPN | P(ours better) |
 |---|---|---|---|---|---|---|---|
 | 15 | 153 | 5.92 | 5.89 | 5.90 | 6.05 | 46% | 0.45 |
-| 15+ pooled | 153 | 5.92 | 5.89 | 5.90 | 6.05 | 46% | 0.45 |
+| 16 | 151 | **5.46** | 5.69 | 5.69 | 5.90 | 54% | 0.87 |
+| 15–16 pooled | 304 | **5.69** | 5.79 | 5.80 | 5.98 | 50% | 0.77 |
 
 Week 15 by position: QB 6.70 vs 7.00, TE 4.75 vs 4.89, WR 6.40 vs 6.53 (all
 ours), RB 5.30 vs 4.71 (ESPN). Biggest disagreements where ESPN was right:
@@ -573,6 +574,19 @@ variant is slightly worse everywhere (≤ 0.02), and backs with implied totals
 under 16 are not systematically under-projected with the current inputs
 (bias −0.3 / −1.1 / −0.6, n = 17 / 35 / 15), so nothing changed; one miss,
 not a flaw.
+
+Week 16 by position: QB **4.69 vs 5.37**, WR **5.79 vs 6.08** (ours); RB 6.16
+vs 5.84, TE 4.43 vs 4.90 (ESPN). Biggest miss: Chris Rodriguez (JAX) 12.5 vs
+ESPN 1.8, scored 0.3 — Dobbins was Out, and the vacated-volume rule gave the
+second share to the second back *who played last week*, skipping Abdullah
+(back from a one-game absence, more trailing touches). Counting returning
+backs as available was tested on 2024 wf, 2025 wf and 2026 live incl. weeks
+15–16 (`notebooks/role_volume_returning_experiment.py`): it fixes the
+subgroup (vacated-volume backs' MAE 5.58 → 5.28 and 5.14 → 4.96) but is
+slightly worse overall on both walk-forwards (+0.01 median, +0.02 mean) and
+flat live, so it was not adopted. Also visible in week 16: ESPN zeroes
+players on news we lack (Rodriguez 1.8, Abdullah 0.0 — the latter played and
+scored 7.7), so a zero is a prompt to check the news, not a verdict.
 
 ## Tested and rejected: these don't improve weekly projections
 

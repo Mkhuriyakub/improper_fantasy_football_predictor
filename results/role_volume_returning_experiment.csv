@@ -1,0 +1,7 @@
+variant,test,p50_MAE,mean_MAE,rank,n_vac,vac_bias,vac_mae
+current (played last week only),2025wf,6.286,6.348,0.454,33,-2.65,5.14
+current (played last week only),2024wf,6.075,6.086,0.384,50,0.68,5.58
+current (played last week only),2026live,6.728,6.735,0.449,52,-1.22,5.54
+include returning backs,2025wf,6.297,6.372,0.449,31,-1.87,4.96
+include returning backs,2024wf,6.086,6.104,0.382,52,-0.62,5.28
+include returning backs,2026live,6.725,6.753,0.445,49,-1.47,5.6
